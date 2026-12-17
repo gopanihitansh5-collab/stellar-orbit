@@ -1,0 +1,25 @@
+# secrets / local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Rust
+target/
+**/target/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# temporary proof/deploy output (filled by scripts; commit only curated proof files)
+deployments/local.json
+proof/tmp/
