@@ -1,0 +1,9 @@
+{
+  "project": "restock-stellar-orbit",
+  "url": "https://restock-stellar-orbit.vercel.app",
+  "deployment_id": "dpl_51RiFg66BJyf5XSycbyu7Kw1Yws7",
+  "deployment_url": "https://restock-stellar-orbit-4e47kcvjs-terraecotech-alt.vercel.app",
+  "deployed_at": "2026-12-18T07:58:00.000Z",
+  "framework": "nextjs",
+  "source": "scripts/build-snapshot.mjs bundles deployments/testnet.json + deploy/* artifacts at build time; live numbers read server-side from Soroban RPC with recorded snapshot fallback"
+}

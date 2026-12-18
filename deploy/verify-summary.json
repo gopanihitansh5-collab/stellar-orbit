@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-18T07:56:14.262Z",
+  "app_url": "https://restock-stellar-orbit.vercel.app",
+  "checks": {
+    "passed": 36,
+    "total": 36,
+    "failed": 0
+  },
+  "p1_checks": {
+    "passed": 21,
+    "total": 21
+  },
+  "rust_tests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "underwriting_tests": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11
+  },
+  "app_smoke": {
+    "passed": 5,
+    "total": 5,
+    "url": "https://restock-stellar-orbit.vercel.app"
+  },
+  "failures": []
+}

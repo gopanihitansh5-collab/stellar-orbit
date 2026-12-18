@@ -1,0 +1,1480 @@
+{
+  "generated_at": "2026-12-18T07:57:00.503Z",
+  "app_url": "https://restock-stellar-orbit.vercel.app",
+  "deployment": {
+    "project": "Restock",
+    "phase": "P1",
+    "network": "testnet",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "rpc_url": "https://soroban-testnet.stellar.org",
+    "horizon_url": "https://horizon-testnet.stellar.org",
+    "explorer": "https://stellar.expert/explorer/testnet",
+    "deployed_at": "2026-12-18T05:54:42.098Z",
+    "deployer_tool": "scripts/deploy-testnet.mjs (Node + @stellar/stellar-sdk 17.4.0; stellar CLI prebuilt binary requires glibc >= 2.34, host has 2.31)",
+    "contract": {
+      "name": "RestockPool",
+      "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+      "wasm_hash": "90b4ca3689ec295220d940ba912d0403ecf278e45564ae8ce847577f7d4bbc00",
+      "wasm_size_bytes": 38804,
+      "upload_tx": "8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101",
+      "upload_ledger": 6309924,
+      "deploy_tx": "6cae34ee00473e81f5c5298fbed31f6b38a3d22f1dd3195bb408102a41e6826d",
+      "deploy_ledger": 6309925,
+      "salt": "95aa4e53c8b156173ec7800c1a6ba6895ada12d66f5205e92d98f45a5a5aa320",
+      "deployer": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+      "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+      "constructor_args": {
+        "admin": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+        "usdc_sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+      }
+    },
+    "token": {
+      "symbol": "USDC",
+      "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "decimals": 7,
+      "source": "Circle testnet USDC acquired via Stellar testnet DEX path payment (XLM -> USDC)",
+      "sac_deployed_by_us": false,
+      "sac_deploy_tx": null
+    },
+    "accounts": {
+      "admin": {
+        "public_key": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+        "role": "admin / underwriter / contract deployer",
+        "initial_xlm": "10000 (friendbot)"
+      },
+      "lp": {
+        "public_key": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+        "role": "liquidity provider",
+        "initial_xlm": "10000 (friendbot)"
+      },
+      "merchant": {
+        "public_key": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "role": "borrowing merchant",
+        "initial_xlm": "10000 (friendbot)"
+      },
+      "customer": {
+        "public_key": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+        "role": "checkout customer",
+        "initial_xlm": "10000 (friendbot)"
+      }
+    },
+    "funding": [
+      {
+        "role": "admin",
+        "action": "change_trust",
+        "tx": "c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f",
+        "ledger": 6309637,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f"
+      },
+      {
+        "role": "lp",
+        "action": "change_trust",
+        "tx": "11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0",
+        "ledger": 6309638,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0"
+      },
+      {
+        "role": "merchant",
+        "action": "change_trust",
+        "tx": "65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3",
+        "ledger": 6309639,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3"
+      },
+      {
+        "role": "customer",
+        "action": "change_trust",
+        "tx": "0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55",
+        "ledger": 6309640,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55"
+      },
+      {
+        "role": "lp",
+        "action": "path_payment_xlm_to_usdc",
+        "send_max_xlm": "1500.0000000",
+        "dest_amount_usdc": "100.0000000",
+        "tx": "d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5",
+        "ledger": 6309641,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5"
+      },
+      {
+        "role": "customer",
+        "action": "path_payment_xlm_to_usdc",
+        "send_max_xlm": "225.0000000",
+        "dest_amount_usdc": "15.0000000",
+        "tx": "7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7",
+        "ledger": 6309642,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7"
+      }
+    ],
+    "flow": [
+      {
+        "step": 1,
+        "name": "lp_deposit",
+        "label": "LP deposits 100 USDC",
+        "contract_fn": "deposit",
+        "caller": "lp",
+        "inputs": {
+          "lp": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+          "amount_usdc": "100"
+        },
+        "tx": "a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864",
+        "ledger": 6309935,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864",
+        "result": {
+          "shares": "1000000000"
+        },
+        "pool_state": {
+          "total_assets": "1000000000",
+          "total_shares": "1000000000",
+          "available_liquidity": "1000000000",
+          "total_receivable": "0",
+          "utilization_bps": 0,
+          "max_utilization_bps": 8000
+        },
+        "shares_of_lp": "1000000000",
+        "balances": {
+          "lp_usdc": "0",
+          "merchant_usdc": "0",
+          "customer_usdc": "150000000",
+          "pool_usdc": "1000000000"
+        }
+      },
+      {
+        "step": 2,
+        "name": "set_offer",
+        "label": "Admin sets merchant offer",
+        "contract_fn": "set_offer",
+        "caller": "admin",
+        "inputs": {
+          "admin": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "limit_usdc": "60",
+          "factor_bps": 11000,
+          "split_bps": 1000,
+          "expires_ledger": 6314935,
+          "score": 82
+        },
+        "tx": "cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449",
+        "ledger": 6309937,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449",
+        "result": {
+          "offer": {
+            "limit": "600000000",
+            "factor_bps": 11000,
+            "split_bps": 1000,
+            "expires_ledger": 6314935,
+            "score": 82
+          }
+        },
+        "pool_state": {
+          "total_assets": "1000000000",
+          "total_shares": "1000000000",
+          "available_liquidity": "1000000000",
+          "total_receivable": "0",
+          "utilization_bps": 0,
+          "max_utilization_bps": 8000
+        },
+        "balances": {
+          "lp_usdc": "0",
+          "merchant_usdc": "0",
+          "customer_usdc": "150000000",
+          "pool_usdc": "1000000000"
+        }
+      },
+      {
+        "step": 3,
+        "name": "accept_advance",
+        "label": "Merchant accepts 50 USDC advance",
+        "contract_fn": "accept_advance",
+        "caller": "merchant",
+        "inputs": {
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "amount_usdc": "50"
+        },
+        "tx": "67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6",
+        "ledger": 6309939,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6",
+        "result": {
+          "advance_id": "1",
+          "advance": {
+            "id": "1",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "principal": "500000000",
+            "owed": "550000000",
+            "factor_bps": 11000,
+            "split_bps": 1000,
+            "started_ledger": 6309939
+          }
+        },
+        "pool_state": {
+          "total_assets": "1050000000",
+          "total_shares": "1000000000",
+          "available_liquidity": "500000000",
+          "total_receivable": "550000000",
+          "utilization_bps": 5238,
+          "max_utilization_bps": 8000
+        },
+        "balances": {
+          "lp_usdc": "0",
+          "merchant_usdc": "500000000",
+          "customer_usdc": "150000000",
+          "pool_usdc": "500000000"
+        }
+      },
+      {
+        "step": 4,
+        "name": "sale_split",
+        "label": "Customer pays 10 USDC; atomic split 1 pool / 9 merchant",
+        "contract_fn": "pay",
+        "caller": "customer",
+        "inputs": {
+          "customer": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "amount_usdc": "10"
+        },
+        "tx": "fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2",
+        "ledger": 6309941,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2",
+        "result": {
+          "repaid": "10000000",
+          "merchant_amount": "90000000",
+          "owed_after": "540000000"
+        },
+        "advance_state": {
+          "id": "1",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "principal": "500000000",
+          "owed": "540000000",
+          "factor_bps": 11000,
+          "split_bps": 1000,
+          "started_ledger": 6309939
+        },
+        "pool_state": {
+          "total_assets": "1050000000",
+          "total_shares": "1000000000",
+          "available_liquidity": "510000000",
+          "total_receivable": "540000000",
+          "utilization_bps": 5142,
+          "max_utilization_bps": 8000
+        },
+        "balances": {
+          "lp_usdc": "0",
+          "merchant_usdc": "590000000",
+          "customer_usdc": "50000000",
+          "pool_usdc": "510000000"
+        }
+      },
+      {
+        "step": 5,
+        "name": "repay",
+        "label": "Merchant repays remaining 54 USDC",
+        "contract_fn": "repay",
+        "caller": "merchant",
+        "inputs": {
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "amount_usdc": "54"
+        },
+        "tx": "774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838",
+        "ledger": 6309943,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838",
+        "result": {
+          "owed_after": "0"
+        },
+        "advance_state": {
+          "id": "1",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "principal": "500000000",
+          "owed": "0",
+          "factor_bps": 11000,
+          "split_bps": 1000,
+          "started_ledger": 6309939
+        },
+        "pool_state": {
+          "total_assets": "1050000000",
+          "total_shares": "1000000000",
+          "available_liquidity": "1050000000",
+          "total_receivable": "0",
+          "utilization_bps": 0,
+          "max_utilization_bps": 8000
+        },
+        "balances": {
+          "lp_usdc": "0",
+          "merchant_usdc": "50000000",
+          "customer_usdc": "50000000",
+          "pool_usdc": "1050000000"
+        }
+      },
+      {
+        "step": 6,
+        "name": "lp_withdraw",
+        "label": "LP withdraws 100 shares for 105 USDC",
+        "contract_fn": "withdraw",
+        "caller": "lp",
+        "inputs": {
+          "lp": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+          "shares": "1000000000"
+        },
+        "tx": "036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710",
+        "ledger": 6309945,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710",
+        "result": {
+          "amount_usdc": "1050000000"
+        },
+        "pool_state": {
+          "total_assets": "0",
+          "total_shares": "0",
+          "available_liquidity": "0",
+          "total_receivable": "0",
+          "utilization_bps": 0,
+          "max_utilization_bps": 8000
+        },
+        "shares_of_lp": "0",
+        "balances": {
+          "lp_usdc": "1050000000",
+          "merchant_usdc": "50000000",
+          "customer_usdc": "50000000",
+          "pool_usdc": "0"
+        }
+      }
+    ],
+    "initial_state": {
+      "pool_state": {
+        "total_assets": "0",
+        "total_shares": "0",
+        "available_liquidity": "0",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "1000000000",
+        "merchant_usdc": "0",
+        "customer_usdc": "150000000",
+        "pool_usdc": "0"
+      }
+    },
+    "final_state": {
+      "pool_state": {
+        "total_assets": "0",
+        "total_shares": "0",
+        "available_liquidity": "0",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "1050000000",
+        "merchant_usdc": "50000000",
+        "customer_usdc": "50000000",
+        "pool_usdc": "0"
+      }
+    },
+    "demo_completed_at": "2026-12-18T05:56:24.113Z",
+    "p2": {
+      "started_at": "2026-12-18T07:09:32.400Z",
+      "network": "testnet",
+      "sales": [
+        {
+          "n": 1,
+          "payer_label": "customer-01",
+          "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+          "amount_usdc": "16.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "cc463eded1e6f09956736d43efb6781f300e2b69ab1f8fd6e0a08c4a21a34d37",
+          "ledger": 6310853,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/cc463eded1e6f09956736d43efb6781f300e2b69ab1f8fd6e0a08c4a21a34d37",
+          "created_at": "2026-12-18T07:12:01.082Z"
+        },
+        {
+          "n": 2,
+          "payer_label": "customer-02",
+          "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+          "amount_usdc": "18.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "35404a1e76ae1e18aeceed7c88f710d4e6d9a26ee501084a8cde92ec8f1631c5",
+          "ledger": 6310854,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/35404a1e76ae1e18aeceed7c88f710d4e6d9a26ee501084a8cde92ec8f1631c5",
+          "created_at": "2026-12-18T07:12:06.082Z"
+        },
+        {
+          "n": 3,
+          "payer_label": "customer-03",
+          "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+          "amount_usdc": "20.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "436116ce87d9ea4d5a7cb035e4405f3454b65b7ea6b9d216c18b8f91822eadb3",
+          "ledger": 6310855,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/436116ce87d9ea4d5a7cb035e4405f3454b65b7ea6b9d216c18b8f91822eadb3",
+          "created_at": "2026-12-18T07:12:10.857Z"
+        },
+        {
+          "n": 4,
+          "payer_label": "customer-04",
+          "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+          "amount_usdc": "22.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "a6ba99bafcbaec0d3eb192cdc5f6ffc1b8d57c4527ac642ebc0c3885a1a0a3b1",
+          "ledger": 6310856,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/a6ba99bafcbaec0d3eb192cdc5f6ffc1b8d57c4527ac642ebc0c3885a1a0a3b1",
+          "created_at": "2026-12-18T07:12:15.858Z"
+        },
+        {
+          "n": 5,
+          "payer_label": "customer-05",
+          "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+          "amount_usdc": "25.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "4d2562a7c39ba687259adcd4c00aef973d23bf1959ee492643aef30c6a1bdee8",
+          "ledger": 6310857,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/4d2562a7c39ba687259adcd4c00aef973d23bf1959ee492643aef30c6a1bdee8",
+          "created_at": "2026-12-18T07:12:20.858Z"
+        },
+        {
+          "n": 6,
+          "payer_label": "customer-06",
+          "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+          "amount_usdc": "28.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "c6d163d760e2d76b69c1fad5132c122e79f712349aedcdd4bcc036c281002ca1",
+          "ledger": 6310858,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/c6d163d760e2d76b69c1fad5132c122e79f712349aedcdd4bcc036c281002ca1",
+          "created_at": "2026-12-18T07:12:25.857Z"
+        },
+        {
+          "n": 7,
+          "payer_label": "customer-07",
+          "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+          "amount_usdc": "30.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "370c5bbb010a3af03de2b21d4084ebe5cc792fd8464cf568055040216b0cb44e",
+          "ledger": 6310859,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/370c5bbb010a3af03de2b21d4084ebe5cc792fd8464cf568055040216b0cb44e",
+          "created_at": "2026-12-18T07:12:30.856Z"
+        },
+        {
+          "n": 8,
+          "payer_label": "customer-08",
+          "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+          "amount_usdc": "24.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "87c653b6ed2f29a40e178a04245fbde467d9f3f6bfeb170f1ba314acf3d11e7d",
+          "ledger": 6310860,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/87c653b6ed2f29a40e178a04245fbde467d9f3f6bfeb170f1ba314acf3d11e7d",
+          "created_at": "2026-12-18T07:12:36.081Z"
+        },
+        {
+          "n": 9,
+          "payer_label": "customer-09",
+          "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+          "amount_usdc": "14.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "b6dfce1e8a6938fde763eb765c4193b02a428e520c813991e5f5b54223aea0bf",
+          "ledger": 6310861,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/b6dfce1e8a6938fde763eb765c4193b02a428e520c813991e5f5b54223aea0bf",
+          "created_at": "2026-12-18T07:12:40.857Z"
+        },
+        {
+          "n": 10,
+          "payer_label": "customer-01",
+          "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+          "amount_usdc": "14.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "2e2b2919bb4466a04e37f801ef0aaee4b1b8bfbda2fa78e3f25f6940e0170796",
+          "ledger": 6310862,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/2e2b2919bb4466a04e37f801ef0aaee4b1b8bfbda2fa78e3f25f6940e0170796",
+          "created_at": "2026-12-18T07:12:45.857Z"
+        },
+        {
+          "n": 11,
+          "payer_label": "customer-02",
+          "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+          "amount_usdc": "16.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "e4d03e66e7547ca51319e56293d190d6ef9ec5a29e1d082eb2717edc836f9bcd",
+          "ledger": 6310863,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/e4d03e66e7547ca51319e56293d190d6ef9ec5a29e1d082eb2717edc836f9bcd",
+          "created_at": "2026-12-18T07:12:51.081Z"
+        },
+        {
+          "n": 12,
+          "payer_label": "customer-03",
+          "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+          "amount_usdc": "15.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "7d8a2741f7d401b6d2baf6fa30f1ccf02498ce74f74e8791710d51bc34f6a8d5",
+          "ledger": 6310864,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/7d8a2741f7d401b6d2baf6fa30f1ccf02498ce74f74e8791710d51bc34f6a8d5",
+          "created_at": "2026-12-18T07:12:56.089Z"
+        },
+        {
+          "n": 13,
+          "payer_label": "customer-04",
+          "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+          "amount_usdc": "18.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "28617e65dc160e0ad00aa0330660f0d4128e1d3cb82818f744636e0b9a3f04e2",
+          "ledger": 6310865,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/28617e65dc160e0ad00aa0330660f0d4128e1d3cb82818f744636e0b9a3f04e2",
+          "created_at": "2026-12-18T07:13:01.082Z"
+        },
+        {
+          "n": 14,
+          "payer_label": "customer-05",
+          "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+          "amount_usdc": "20.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "23048727094696aa41c5ce75dc7ff24b0367e84730afd9b88082a63a82cf7b5f",
+          "ledger": 6310866,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/23048727094696aa41c5ce75dc7ff24b0367e84730afd9b88082a63a82cf7b5f",
+          "created_at": "2026-12-18T07:13:05.860Z"
+        },
+        {
+          "n": 15,
+          "payer_label": "customer-06",
+          "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+          "amount_usdc": "20.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "5eb9ab9762a84658e09d6a490b80695316bb3602ddd94ac0a7d7788ba027e2a8",
+          "ledger": 6310867,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/5eb9ab9762a84658e09d6a490b80695316bb3602ddd94ac0a7d7788ba027e2a8",
+          "created_at": "2026-12-18T07:13:10.857Z"
+        },
+        {
+          "n": 16,
+          "payer_label": "customer-07",
+          "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+          "amount_usdc": "20.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "d6326005fcd3cd6f4ae18e4f69aa13ca2213f2b6f0b341e39996fb1e2c825bda",
+          "ledger": 6310868,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/d6326005fcd3cd6f4ae18e4f69aa13ca2213f2b6f0b341e39996fb1e2c825bda",
+          "created_at": "2026-12-18T07:13:15.857Z"
+        },
+        {
+          "n": 17,
+          "payer_label": "customer-08",
+          "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+          "amount_usdc": "16.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "c7852df95adcab27b421ec87d3d96d8ca2cd2a6ff8405dc6a0bea71a75fa0331",
+          "ledger": 6310869,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/c7852df95adcab27b421ec87d3d96d8ca2cd2a6ff8405dc6a0bea71a75fa0331",
+          "created_at": "2026-12-18T07:13:21.081Z"
+        },
+        {
+          "n": 18,
+          "payer_label": "customer-09",
+          "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+          "amount_usdc": "13.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "19d73e3f115703835d9d9149d9a265c2d783bdb09f0ec8da58a482c7b7cb1bc7",
+          "ledger": 6310870,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/19d73e3f115703835d9d9149d9a265c2d783bdb09f0ec8da58a482c7b7cb1bc7",
+          "created_at": "2026-12-18T07:13:25.856Z"
+        },
+        {
+          "n": 19,
+          "payer_label": "customer-01",
+          "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+          "amount_usdc": "12.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "3b4f7a0b82db4f1af949a55460e51efd8867e270cb97796b5ba21ddf8123e434",
+          "ledger": 6310871,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/3b4f7a0b82db4f1af949a55460e51efd8867e270cb97796b5ba21ddf8123e434",
+          "created_at": "2026-12-18T07:13:30.857Z"
+        },
+        {
+          "n": 20,
+          "payer_label": "customer-02",
+          "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+          "amount_usdc": "14.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "1b9f6da2db4f354436fc50801e6f4196a522bb704ec3d0f6ea3cb616e32eaac2",
+          "ledger": 6310872,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/1b9f6da2db4f354436fc50801e6f4196a522bb704ec3d0f6ea3cb616e32eaac2",
+          "created_at": "2026-12-18T07:13:36.082Z"
+        },
+        {
+          "n": 21,
+          "payer_label": "customer-03",
+          "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+          "amount_usdc": "12.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "c62f92fda0a687a62ea0401a7c99269d636d162b4ba8d9a2387624170079ee8a",
+          "ledger": 6310873,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/c62f92fda0a687a62ea0401a7c99269d636d162b4ba8d9a2387624170079ee8a",
+          "created_at": "2026-12-18T07:13:41.082Z"
+        },
+        {
+          "n": 22,
+          "payer_label": "customer-04",
+          "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+          "amount_usdc": "14.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "06aebe0943d77c188156f31515e95296e5031e32260a57bd8198abc24f917c09",
+          "ledger": 6310874,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/06aebe0943d77c188156f31515e95296e5031e32260a57bd8198abc24f917c09",
+          "created_at": "2026-12-18T07:13:46.082Z"
+        },
+        {
+          "n": 23,
+          "payer_label": "customer-05",
+          "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+          "amount_usdc": "15.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "496a3e229fb6c8624787021a8982d8d4c348b8445da0a6df88f6e4f39895d712",
+          "ledger": 6310875,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/496a3e229fb6c8624787021a8982d8d4c348b8445da0a6df88f6e4f39895d712",
+          "created_at": "2026-12-18T07:13:50.856Z"
+        },
+        {
+          "n": 24,
+          "payer_label": "customer-06",
+          "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+          "amount_usdc": "12.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "7945aa8b8dbaee400c2e02a1e8b9a64f35b405bf29eef34e209bd268e3b30ba9",
+          "ledger": 6310876,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/7945aa8b8dbaee400c2e02a1e8b9a64f35b405bf29eef34e209bd268e3b30ba9",
+          "created_at": "2026-12-18T07:13:55.856Z"
+        },
+        {
+          "n": 25,
+          "payer_label": "customer-01",
+          "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+          "amount_usdc": "10.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "9b077b237a0e37c5dd75adad076bc804f8e5accdf73e040f238b9764151c0e56",
+          "ledger": 6310877,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/9b077b237a0e37c5dd75adad076bc804f8e5accdf73e040f238b9764151c0e56",
+          "created_at": "2026-12-18T07:14:00.855Z"
+        },
+        {
+          "n": 26,
+          "payer_label": "customer-02",
+          "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+          "amount_usdc": "12.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "bc6ac0568ef256683c83d3d86bcaebc2968ef0e49545c02c9c213d1dbf83f78a",
+          "ledger": 6310878,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/bc6ac0568ef256683c83d3d86bcaebc2968ef0e49545c02c9c213d1dbf83f78a",
+          "created_at": "2026-12-18T07:14:06.081Z"
+        },
+        {
+          "n": 27,
+          "payer_label": "customer-03",
+          "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+          "amount_usdc": "10.00",
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "tx": "23db5d56c58b90451eb92fcbf23b9a63aa365631a49db3f78e4b876f759781c7",
+          "ledger": 6310879,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/23db5d56c58b90451eb92fcbf23b9a63aa365631a49db3f78e4b876f759781c7",
+          "created_at": "2026-12-18T07:14:10.858Z"
+        }
+      ],
+      "flow": [
+        {
+          "step": 1,
+          "name": "lp_deposit",
+          "label": "LP deposits 100 USDC (P2 live position)",
+          "contract_fn": "deposit",
+          "caller": "lp",
+          "inputs": {
+            "lp": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+            "amount_usdc": "100"
+          },
+          "tx": "e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34",
+          "ledger": 6310880,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34",
+          "result": {
+            "shares": "1000000000"
+          },
+          "pool_state": {
+            "total_assets": "1000000000",
+            "total_shares": "1000000000",
+            "available_liquidity": "1000000000",
+            "total_receivable": "0",
+            "utilization_bps": 0,
+            "max_utilization_bps": 8000
+          },
+          "balances": {
+            "lp_usdc": "50000000",
+            "merchant_usdc": "4650000000",
+            "customer_usdc": "200000000",
+            "pool_usdc": "1000000000"
+          }
+        },
+        {
+          "step": 2,
+          "name": "set_offer",
+          "label": "Admin sets offer from underwriting (limit 69 USDC, factor 10535 bps, split 1025 bps, score 95)",
+          "contract_fn": "set_offer",
+          "caller": "admin",
+          "inputs": {
+            "admin": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "limit_usdc": "69",
+            "factor_bps": 10535,
+            "split_bps": 1025,
+            "expires_ledger": 6315880,
+            "score": 95
+          },
+          "tx": "91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997",
+          "ledger": 6310883,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997",
+          "result": {
+            "offer": {
+              "limit": "690000000",
+              "factor_bps": 10535,
+              "split_bps": 1025,
+              "expires_ledger": 6315880,
+              "score": 95
+            }
+          },
+          "pool_state": {
+            "total_assets": "1000000000",
+            "total_shares": "1000000000",
+            "available_liquidity": "1000000000",
+            "total_receivable": "0",
+            "utilization_bps": 0,
+            "max_utilization_bps": 8000
+          },
+          "balances": {
+            "lp_usdc": "50000000",
+            "merchant_usdc": "4650000000",
+            "customer_usdc": "200000000",
+            "pool_usdc": "1000000000"
+          }
+        },
+        {
+          "step": 3,
+          "name": "accept_advance",
+          "label": "Merchant accepts 50 USDC advance",
+          "contract_fn": "accept_advance",
+          "caller": "merchant",
+          "inputs": {
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "amount_usdc": "50"
+          },
+          "tx": "38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c",
+          "ledger": 6310885,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c",
+          "result": {
+            "advance_id": "2",
+            "advance": {
+              "id": "2",
+              "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+              "principal": "500000000",
+              "owed": "526750000",
+              "factor_bps": 10535,
+              "split_bps": 1025,
+              "started_ledger": 6310885
+            }
+          },
+          "pool_state": {
+            "total_assets": "1026750000",
+            "total_shares": "1000000000",
+            "available_liquidity": "500000000",
+            "total_receivable": "526750000",
+            "utilization_bps": 5130,
+            "max_utilization_bps": 8000
+          },
+          "balances": {
+            "lp_usdc": "50000000",
+            "merchant_usdc": "5150000000",
+            "customer_usdc": "200000000",
+            "pool_usdc": "500000000"
+          }
+        },
+        {
+          "step": 4,
+          "name": "sale_split",
+          "label": "Customer pays 10 USDC through pay(); split 1.025 pool / 8.975 merchant",
+          "contract_fn": "pay",
+          "caller": "customer",
+          "inputs": {
+            "customer": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "amount_usdc": "10"
+          },
+          "tx": "3f465d3349c1a987607e522927ed6236cbdbfbc79e5a5db3f64b35a58a150d54",
+          "ledger": 6310887,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/3f465d3349c1a987607e522927ed6236cbdbfbc79e5a5db3f64b35a58a150d54",
+          "result": {
+            "repaid": "10250000",
+            "merchant_amount": "89750000",
+            "owed_after": "516500000"
+          },
+          "advance_state": {
+            "id": "2",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "principal": "500000000",
+            "owed": "516500000",
+            "factor_bps": 10535,
+            "split_bps": 1025,
+            "started_ledger": 6310885
+          },
+          "pool_state": {
+            "total_assets": "1026750000",
+            "total_shares": "1000000000",
+            "available_liquidity": "510250000",
+            "total_receivable": "516500000",
+            "utilization_bps": 5030,
+            "max_utilization_bps": 8000
+          },
+          "balances": {
+            "lp_usdc": "50000000",
+            "merchant_usdc": "5239750000",
+            "customer_usdc": "100000000",
+            "pool_usdc": "510250000"
+          }
+        },
+        {
+          "step": 5,
+          "name": "sale_split",
+          "label": "Customer pays 10 USDC through pay(); split 1.025 pool / 8.975 merchant",
+          "contract_fn": "pay",
+          "caller": "customer",
+          "inputs": {
+            "customer": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "amount_usdc": "10"
+          },
+          "tx": "78aefcacb2e7692da6e536385cf5e17c643e7a1de311408eee8284a385f974bb",
+          "ledger": 6310889,
+          "explorer": "https://stellar.expert/explorer/testnet/tx/78aefcacb2e7692da6e536385cf5e17c643e7a1de311408eee8284a385f974bb",
+          "result": {
+            "repaid": "10250000",
+            "merchant_amount": "89750000",
+            "owed_after": "506250000"
+          },
+          "advance_state": {
+            "id": "2",
+            "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+            "principal": "500000000",
+            "owed": "506250000",
+            "factor_bps": 10535,
+            "split_bps": 1025,
+            "started_ledger": 6310885
+          },
+          "pool_state": {
+            "total_assets": "1026750000",
+            "total_shares": "1000000000",
+            "available_liquidity": "520500000",
+            "total_receivable": "506250000",
+            "utilization_bps": 4930,
+            "max_utilization_bps": 8000
+          },
+          "balances": {
+            "lp_usdc": "50000000",
+            "merchant_usdc": "5329500000",
+            "customer_usdc": "0",
+            "pool_usdc": "520500000"
+          }
+        }
+      ],
+      "underwriting": {
+        "tool": "restock-underwrite/1",
+        "version": "v1",
+        "network": "testnet",
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "decision": "APPROVED",
+        "score": {
+          "raw": 94.99,
+          "value": 95,
+          "max": 100,
+          "breakdown": [
+            {
+              "key": "volume",
+              "label": "30-day USDC sales volume",
+              "points": 27.6,
+              "max": 30,
+              "detail": "460.00 USDC vs 500 USDC full score"
+            },
+            {
+              "key": "payments",
+              "label": "30-day payment count",
+              "points": 25,
+              "max": 25,
+              "detail": "27 payment(s) vs 25 full score"
+            },
+            {
+              "key": "payers",
+              "label": "Unique paying customers",
+              "points": 25,
+              "max": 25,
+              "detail": "9 payer(s) vs 8 full score"
+            },
+            {
+              "key": "concentration",
+              "label": "Payer concentration",
+              "points": 17.4,
+              "max": 20,
+              "detail": "largest payer is 13% of 30-day volume"
+            }
+          ]
+        },
+        "offer": {
+          "limit_usdc": 69,
+          "limit_units": "690000000",
+          "factor_bps": 10535,
+          "fee_bps": 535,
+          "factor_x": 1.0535,
+          "split_bps": 1025,
+          "split_pct": 10.25,
+          "score": 95,
+          "expires_ledger": 6315880
+        },
+        "limit_breakdown": {
+          "thirty_pct_v30_usdc": 138,
+          "fifteen_pct_v90_usdc": 69,
+          "eighty_pct_pool_usdc": 80,
+          "merchant_limit_usdc": 69,
+          "binding": "90-day volume (0.15 × V90)"
+        },
+        "pool": {
+          "total_assets_usdc": 100,
+          "available_liquidity_usdc": 100,
+          "total_receivable_usdc": 0,
+          "utilization_bps": 0,
+          "max_utilization_bps": 8000,
+          "utilization_pct": 0,
+          "max_utilization_pct": 80
+        },
+        "refusal_reasons": [],
+        "generated_at": "2026-12-18T07:14:20.947Z",
+        "metrics": {
+          "volume30_usdc": 460,
+          "count30": 27,
+          "unique_payers30": 9,
+          "largest_payer30": {
+            "address": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+            "amount_usdc": 60,
+            "share_pct": 13.04
+          },
+          "volume90_usdc": 460,
+          "count90": 27,
+          "unique_payers90": 9,
+          "payers30": [
+            {
+              "address": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+              "amount_usdc": 60,
+              "count": 4,
+              "share_pct": 13.04
+            },
+            {
+              "address": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+              "amount_usdc": 60,
+              "count": 3,
+              "share_pct": 13.04
+            },
+            {
+              "address": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+              "amount_usdc": 60,
+              "count": 3,
+              "share_pct": 13.04
+            },
+            {
+              "address": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+              "amount_usdc": 57,
+              "count": 4,
+              "share_pct": 12.39
+            },
+            {
+              "address": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+              "amount_usdc": 54,
+              "count": 3,
+              "share_pct": 11.74
+            },
+            {
+              "address": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+              "amount_usdc": 52,
+              "count": 4,
+              "share_pct": 11.3
+            },
+            {
+              "address": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+              "amount_usdc": 50,
+              "count": 2,
+              "share_pct": 10.87
+            },
+            {
+              "address": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+              "amount_usdc": 40,
+              "count": 2,
+              "share_pct": 8.7
+            },
+            {
+              "address": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+              "amount_usdc": 27,
+              "count": 2,
+              "share_pct": 5.87
+            }
+          ],
+          "sales30": [
+            {
+              "created_at": "2026-12-18T07:14:10Z",
+              "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+              "amount_usdc": 10,
+              "tx": "23db5d56c58b90451eb92fcbf23b9a63aa365631a49db3f78e4b876f759781c7"
+            },
+            {
+              "created_at": "2026-12-18T07:14:05Z",
+              "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+              "amount_usdc": 12,
+              "tx": "bc6ac0568ef256683c83d3d86bcaebc2968ef0e49545c02c9c213d1dbf83f78a"
+            },
+            {
+              "created_at": "2026-12-18T07:14:00Z",
+              "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+              "amount_usdc": 10,
+              "tx": "9b077b237a0e37c5dd75adad076bc804f8e5accdf73e040f238b9764151c0e56"
+            },
+            {
+              "created_at": "2026-12-18T07:13:55Z",
+              "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+              "amount_usdc": 12,
+              "tx": "7945aa8b8dbaee400c2e02a1e8b9a64f35b405bf29eef34e209bd268e3b30ba9"
+            },
+            {
+              "created_at": "2026-12-18T07:13:50Z",
+              "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+              "amount_usdc": 15,
+              "tx": "496a3e229fb6c8624787021a8982d8d4c348b8445da0a6df88f6e4f39895d712"
+            },
+            {
+              "created_at": "2026-12-18T07:13:45Z",
+              "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+              "amount_usdc": 14,
+              "tx": "06aebe0943d77c188156f31515e95296e5031e32260a57bd8198abc24f917c09"
+            },
+            {
+              "created_at": "2026-12-18T07:13:40Z",
+              "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+              "amount_usdc": 12,
+              "tx": "c62f92fda0a687a62ea0401a7c99269d636d162b4ba8d9a2387624170079ee8a"
+            },
+            {
+              "created_at": "2026-12-18T07:13:35Z",
+              "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+              "amount_usdc": 14,
+              "tx": "1b9f6da2db4f354436fc50801e6f4196a522bb704ec3d0f6ea3cb616e32eaac2"
+            },
+            {
+              "created_at": "2026-12-18T07:13:30Z",
+              "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+              "amount_usdc": 12,
+              "tx": "3b4f7a0b82db4f1af949a55460e51efd8867e270cb97796b5ba21ddf8123e434"
+            },
+            {
+              "created_at": "2026-12-18T07:13:25Z",
+              "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+              "amount_usdc": 13,
+              "tx": "19d73e3f115703835d9d9149d9a265c2d783bdb09f0ec8da58a482c7b7cb1bc7"
+            },
+            {
+              "created_at": "2026-12-18T07:13:20Z",
+              "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+              "amount_usdc": 16,
+              "tx": "c7852df95adcab27b421ec87d3d96d8ca2cd2a6ff8405dc6a0bea71a75fa0331"
+            },
+            {
+              "created_at": "2026-12-18T07:13:15Z",
+              "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+              "amount_usdc": 20,
+              "tx": "d6326005fcd3cd6f4ae18e4f69aa13ca2213f2b6f0b341e39996fb1e2c825bda"
+            },
+            {
+              "created_at": "2026-12-18T07:13:10Z",
+              "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+              "amount_usdc": 20,
+              "tx": "5eb9ab9762a84658e09d6a490b80695316bb3602ddd94ac0a7d7788ba027e2a8"
+            },
+            {
+              "created_at": "2026-12-18T07:13:05Z",
+              "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+              "amount_usdc": 20,
+              "tx": "23048727094696aa41c5ce75dc7ff24b0367e84730afd9b88082a63a82cf7b5f"
+            },
+            {
+              "created_at": "2026-12-18T07:13:00Z",
+              "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+              "amount_usdc": 18,
+              "tx": "28617e65dc160e0ad00aa0330660f0d4128e1d3cb82818f744636e0b9a3f04e2"
+            },
+            {
+              "created_at": "2026-12-18T07:12:55Z",
+              "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+              "amount_usdc": 15,
+              "tx": "7d8a2741f7d401b6d2baf6fa30f1ccf02498ce74f74e8791710d51bc34f6a8d5"
+            },
+            {
+              "created_at": "2026-12-18T07:12:50Z",
+              "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+              "amount_usdc": 16,
+              "tx": "e4d03e66e7547ca51319e56293d190d6ef9ec5a29e1d082eb2717edc836f9bcd"
+            },
+            {
+              "created_at": "2026-12-18T07:12:45Z",
+              "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+              "amount_usdc": 14,
+              "tx": "2e2b2919bb4466a04e37f801ef0aaee4b1b8bfbda2fa78e3f25f6940e0170796"
+            },
+            {
+              "created_at": "2026-12-18T07:12:40Z",
+              "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+              "amount_usdc": 14,
+              "tx": "b6dfce1e8a6938fde763eb765c4193b02a428e520c813991e5f5b54223aea0bf"
+            },
+            {
+              "created_at": "2026-12-18T07:12:35Z",
+              "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+              "amount_usdc": 24,
+              "tx": "87c653b6ed2f29a40e178a04245fbde467d9f3f6bfeb170f1ba314acf3d11e7d"
+            },
+            {
+              "created_at": "2026-12-18T07:12:30Z",
+              "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+              "amount_usdc": 30,
+              "tx": "370c5bbb010a3af03de2b21d4084ebe5cc792fd8464cf568055040216b0cb44e"
+            },
+            {
+              "created_at": "2026-12-18T07:12:25Z",
+              "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+              "amount_usdc": 28,
+              "tx": "c6d163d760e2d76b69c1fad5132c122e79f712349aedcdd4bcc036c281002ca1"
+            },
+            {
+              "created_at": "2026-12-18T07:12:20Z",
+              "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+              "amount_usdc": 25,
+              "tx": "4d2562a7c39ba687259adcd4c00aef973d23bf1959ee492643aef30c6a1bdee8"
+            },
+            {
+              "created_at": "2026-12-18T07:12:15Z",
+              "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+              "amount_usdc": 22,
+              "tx": "a6ba99bafcbaec0d3eb192cdc5f6ffc1b8d57c4527ac642ebc0c3885a1a0a3b1"
+            },
+            {
+              "created_at": "2026-12-18T07:12:10Z",
+              "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+              "amount_usdc": 20,
+              "tx": "436116ce87d9ea4d5a7cb035e4405f3454b65b7ea6b9d216c18b8f91822eadb3"
+            },
+            {
+              "created_at": "2026-12-18T07:12:05Z",
+              "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+              "amount_usdc": 18,
+              "tx": "35404a1e76ae1e18aeceed7c88f710d4e6d9a26ee501084a8cde92ec8f1631c5"
+            },
+            {
+              "created_at": "2026-12-18T07:12:00Z",
+              "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+              "amount_usdc": 16,
+              "tx": "cc463eded1e6f09956736d43efb6781f300e2b69ab1f8fd6e0a08c4a21a34d37"
+            }
+          ],
+          "sales90_count": 27,
+          "horizon_payments_total": 27,
+          "window_days": 30,
+          "as_of": "2026-12-18T07:14:20.947Z"
+        },
+        "thresholds": {
+          "minVolume30Usdc": 80,
+          "minPayments30": 3,
+          "minPayers30": 3,
+          "minScore": 40,
+          "volumeFullUsdc": 500,
+          "paymentsFull": 25,
+          "payersFull": 8,
+          "weightVolume": 30,
+          "weightPayments": 25,
+          "weightPayers": 25,
+          "weightConcentration": 20,
+          "limitPctOfV30": 0.3,
+          "limitPctOfV90": 0.15,
+          "limitPctOfPoolLiquidity": 0.8,
+          "factorBaseBps": 10500,
+          "factorSlopeBps": 7,
+          "splitBaseBps": 1000,
+          "splitSlopeBps": 5,
+          "offerTtlLedgers": 5000
+        },
+        "formula": "score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5",
+        "assumptions": [
+          "Only classic Horizon USDC payments to the merchant (Circle testnet USDC, self-payments excluded) are counted as sales.",
+          "Seeded testnet sales share one day; Horizon cannot be backdated, so v1 does not score day-to-day consistency (production adds a 90-day consistency term).",
+          "Largest-payer concentration with zero 30-day volume is treated as 100% (no diversification credit).",
+          "The offer is recomputed from public data; the admin sets the resulting terms on-chain with set_offer."
+        ],
+        "account_found": true,
+        "horizon_pages": 20,
+        "contract": {
+          "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+          "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH"
+        },
+        "pool_source": "soroban-rpc"
+      },
+      "final_state": {
+        "pool_state": {
+          "total_assets": "1026750000",
+          "total_shares": "1000000000",
+          "available_liquidity": "520500000",
+          "total_receivable": "506250000",
+          "utilization_bps": 4930,
+          "max_utilization_bps": 8000
+        },
+        "advance_state": {
+          "id": "2",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "principal": "500000000",
+          "owed": "506250000",
+          "factor_bps": 10535,
+          "split_bps": 1025,
+          "started_ledger": 6310885
+        },
+        "shares_of_lp": "1000000000",
+        "balances": {
+          "lp_usdc": "50000000",
+          "merchant_usdc": "5329500000",
+          "customer_usdc": "0",
+          "pool_usdc": "520500000"
+        }
+      },
+      "completed_at": "2026-12-18T07:15:07.430Z",
+      "summary": {
+        "sales_seeded": 27,
+        "sales_volume_usdc": "460.00",
+        "unique_payers": 9,
+        "underwriting": {
+          "decision": "APPROVED",
+          "score": 95,
+          "score_raw": 94.99,
+          "limit_usdc": 69,
+          "factor_bps": 10535,
+          "split_bps": 1025,
+          "expires_ledger": 6315880
+        },
+        "new_merchant": {
+          "address": "GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L",
+          "label": "new-merchant-no-history"
+        },
+        "live_pool_state": {
+          "total_assets_usdc": "102.6750000",
+          "available_liquidity_usdc": "52.0500000",
+          "total_receivable_usdc": "50.6250000",
+          "utilization_bps": 4930
+        },
+        "live_advance": {
+          "id": "2",
+          "principal_usdc": "50.0000000",
+          "owed_usdc": "50.6250000",
+          "factor_bps": 10535,
+          "split_bps": 1025
+        },
+        "demo_payers": [
+          {
+            "label": "customer-01",
+            "public_key": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP"
+          },
+          {
+            "label": "customer-02",
+            "public_key": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR"
+          },
+          {
+            "label": "customer-03",
+            "public_key": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD"
+          },
+          {
+            "label": "customer-04",
+            "public_key": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY"
+          },
+          {
+            "label": "customer-05",
+            "public_key": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR"
+          },
+          {
+            "label": "customer-06",
+            "public_key": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT"
+          },
+          {
+            "label": "customer-07",
+            "public_key": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD"
+          },
+          {
+            "label": "customer-08",
+            "public_key": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z"
+          },
+          {
+            "label": "customer-09",
+            "public_key": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR"
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "verify_txt": "Restock verification — 2026-12-18T07:55:50.603Z\ncontract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH\n\n== 1. P1 on-chain verification (scripts/verify-p1.mjs) ==\nRestock P1 verification — contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH\nnetwork testnet · 2026-12-18T07:55:58.353Z\n\n[PASS] wasm sha256 == deployment wasm_hash\n[PASS] deploy.upload_wasm  8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101  ledger 6309924\n[PASS] deploy.create_contract  6cae34ee00473e81f5c5298fbed31f6b38a3d22f1dd3195bb408102a41e6826d  ledger 6309925\n[PASS] funding.admin.change_trust  c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f  ledger 6309637\n[PASS] funding.lp.change_trust  11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0  ledger 6309638\n[PASS] funding.merchant.change_trust  65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3  ledger 6309639\n[PASS] funding.customer.change_trust  0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55  ledger 6309640\n[PASS] funding.lp.path_payment_xlm_to_usdc  d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5  ledger 6309641\n[PASS] funding.customer.path_payment_xlm_to_usdc  7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7  ledger 6309642\n[PASS] flow.1.lp_deposit  a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864  ledger 6309935\n[PASS] flow.2.set_offer  cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449  ledger 6309937\n[PASS] flow.3.accept_advance  67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6  ledger 6309939\n[PASS] flow.4.sale_split  fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2  ledger 6309941\n[PASS] flow.5.repay  774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838  ledger 6309943\n[PASS] flow.6.lp_withdraw  036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710  ledger 6309945\n[PASS] admin() == deployer/admin account\n[PASS] usdc() == USDC SAC\n[PASS] P1 recorded final_state ended empty (assets/shares/receivable = 0)\n[PASS] live total_assets == USDC cash + total_receivable\n[PASS] live utilization_bps matches receivable/assets and is within cap\n[PASS] live share/asset invariant holds\n\n21/21 checks passed, 0 failed.\nExplorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH\n\n== 2. P2 on-chain verification ==\n[PASS] all P2 flow transactions successful on Horizon  5/5\n[PASS] all seeded sales transactions successful on Horizon  27/27\n[PASS] underwriting recomputed from Horizon matches recorded offer and on-chain set_offer  score 94.99→95, limit 69, factor 10535, split 1025\n[PASS] live total_assets == pool USDC cash + total_receivable  1026750000 == 520500000 + 506250000\n[PASS] live utilization matches receivable/assets and is within cap  4930 bps (expected 4930, max 8000)\n[PASS] live pool state matches recorded P2 final_state  TVL 102.675 USDC, cash 52.05, receivable 50.625\n[PASS] LP shares match recorded P2 final_state (100 shares)  1000000000 units\n[PASS] live active advance matches recorded P2 final_state  advance #2, principal 50, owed 50.625\n\n== 3. Underwriting unit tests (node --test scripts/underwriting.test.mjs) ==\nok 1 - filters only incoming Circle USDC payment ops, excluding self-payments\nok 2 - aggregates 30/90 day windows and concentration\nok 3 - score matches documented formula for seeded history\nok 4 - approved offer matches on-chain parameters and pool cap\nok 5 - pool liquidity caps the offer\nok 6 - refuses insufficient history with explicit reasons\nok 7 - refuses over-utilized pool even for a strong merchant\nok 8 - refuses when pool has no liquidity or pool state is unknown\nok 9 - refusal for thin history reports low score\nok 10 - empty merchant scores 0 and is refused\nok 11 - report renders human-readable text and JSON-safe numbers\n# tests 11\n# pass 11\n# fail 0\n[PASS] underwriting unit tests  11 passed, 0 failed\n\n== 4. Rust contract tests (recorded deploy/test.log) ==\n[PASS] rust contract tests (cargo test --workspace)  29 passed, 0 failed\n\n== 5. App smoke (https://restock-stellar-orbit.vercel.app) ==\n[PASS] GET / → 200 with expected content  status 200\n[PASS] GET /merchant → 200 with expected content  status 200\n[PASS] GET /lender → 200 with expected content  status 200\n[PASS] GET /judge → 200 with expected content  status 200\n[PASS] GET /proof → 200 with expected content  status 200\n\n== Summary ==\n36/36 verification checks passed, 0 failed.\nP1 on-chain checks: 21/21\nRust tests: 29 passed, 0 failed (recorded)\nUnderwriting tests: 11 passed, 0 failed\nApp smoke: 5/5 pages\nExplorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH\n",
+    "underwrite_txt": "Restock underwriting — v1 transparent merchant score\nmerchant:   GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK\ngenerated:  2026-12-18T07:14:20.947Z\ndecision:   APPROVED\n\nScore: 95.0 / 100  (on-chain offer score: 95)\n   27.6 / 30  30-day USDC sales volume — 460.00 USDC vs 500 USDC full score\n     25 / 25  30-day payment count — 27 payment(s) vs 25 full score\n     25 / 25  Unique paying customers — 9 payer(s) vs 8 full score\n   17.4 / 20  Payer concentration — largest payer is 13% of 30-day volume\n\n30-day sales history (Horizon /accounts/{merchant}/payments, USDC only, self-payments excluded)\n  volume V30:       460.00 USDC\n  payments N30:     27\n  unique payers U30:9\n  largest payer C:  GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR — 60.00 USDC (13.0% of V30)\n  volume V90:       460.00 USDC (27 payments)\n\nOffer\n  limit:            69.00 USDC  [90-day volume (0.15 × V90)]\n    0.30*V30 = 138.00, 0.15*V90 = 69.00, 0.80*pool = 80.00\n  factor:           10535 bps (1.0535x; total fee 5.35%)\n  repayment split:  1025 bps (10.25% of every sale)\n  score:            95\n  expires_ledger:   6315880\n  pool:             TVL 100.00 USDC, available 100.00, receivable 0.00, utilization 0.0% / 80.0% max\n\nRefusal reasons: none\n\nFormula: score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5\n",
+    "underwrite_refused_txt": "Restock underwriting — v1 transparent merchant score\nmerchant:   GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L\ngenerated:  2026-12-18T07:16:10.709Z\ndecision:   REFUSED\n\nScore: 0.0 / 100  (on-chain offer score: 0)\n      0 / 30  30-day USDC sales volume — 0.00 USDC vs 500 USDC full score\n      0 / 25  30-day payment count — 0 payment(s) vs 25 full score\n      0 / 25  Unique paying customers — 0 payer(s) vs 8 full score\n      0 / 20  Payer concentration — largest payer is 100% of 30-day volume\n\n30-day sales history (Horizon /accounts/{merchant}/payments, USDC only, self-payments excluded)\n  volume V30:       0.00 USDC\n  payments N30:     0\n  unique payers U30:0\n  largest payer C:  n/a\n  volume V90:       0.00 USDC (0 payments)\n\nOffer\n  limit:            0.00 USDC  [90-day volume (0.15 × V90)]\n    0.30*V30 = 0.00, 0.15*V90 = 0.00, 0.80*pool = 41.64\n  factor:           11200 bps (1.1200x; total fee 12.00%)\n  repayment split:  1500 bps (15.00% of every sale)\n  score:            0\n  expires_ledger:   6315902\n  pool:             TVL 102.68 USDC, available 52.05, receivable 50.63, utilization 49.3% / 80.0% max\n\nRefusal reasons:\n  - [INSUFFICIENT_HISTORY] 30-day USDC sales volume is 0.00 USDC; minimum is 80.00 USDC.\n  - [INSUFFICIENT_HISTORY] Only 0 USDC sale payment(s) in the last 30 days; minimum is 3.\n  - [INSUFFICIENT_HISTORY] Only 0 unique paying customer(s) in the last 30 days; minimum is 3.\n  - [LOW_SCORE] Underwriting score 0/100 (rounded 0) is below the 40 minimum.\n\nFormula: score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5\n",
+    "underwrite_refused": {
+      "tool": "restock-underwrite/1",
+      "version": "v1",
+      "network": "testnet",
+      "merchant": "GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L",
+      "decision": "REFUSED",
+      "score": {
+        "raw": 0,
+        "value": 0,
+        "max": 100,
+        "breakdown": [
+          {
+            "key": "volume",
+            "label": "30-day USDC sales volume",
+            "points": 0,
+            "max": 30,
+            "detail": "0.00 USDC vs 500 USDC full score"
+          },
+          {
+            "key": "payments",
+            "label": "30-day payment count",
+            "points": 0,
+            "max": 25,
+            "detail": "0 payment(s) vs 25 full score"
+          },
+          {
+            "key": "payers",
+            "label": "Unique paying customers",
+            "points": 0,
+            "max": 25,
+            "detail": "0 payer(s) vs 8 full score"
+          },
+          {
+            "key": "concentration",
+            "label": "Payer concentration",
+            "points": 0,
+            "max": 20,
+            "detail": "largest payer is 100% of 30-day volume"
+          }
+        ]
+      },
+      "offer": {
+        "limit_usdc": 0,
+        "limit_units": "0",
+        "factor_bps": 11200,
+        "fee_bps": 1200,
+        "factor_x": 1.12,
+        "split_bps": 1500,
+        "split_pct": 15,
+        "score": 0,
+        "expires_ledger": 6315902
+      },
+      "limit_breakdown": {
+        "thirty_pct_v30_usdc": 0,
+        "fifteen_pct_v90_usdc": 0,
+        "eighty_pct_pool_usdc": 41.64,
+        "merchant_limit_usdc": 0,
+        "binding": "90-day volume (0.15 × V90)"
+      },
+      "pool": {
+        "total_assets_usdc": 102.675,
+        "available_liquidity_usdc": 52.05,
+        "total_receivable_usdc": 50.625,
+        "utilization_bps": 4930,
+        "max_utilization_bps": 8000,
+        "utilization_pct": 49.3,
+        "max_utilization_pct": 80
+      },
+      "refusal_reasons": [
+        {
+          "code": "INSUFFICIENT_HISTORY",
+          "message": "30-day USDC sales volume is 0.00 USDC; minimum is 80.00 USDC."
+        },
+        {
+          "code": "INSUFFICIENT_HISTORY",
+          "message": "Only 0 USDC sale payment(s) in the last 30 days; minimum is 3."
+        },
+        {
+          "code": "INSUFFICIENT_HISTORY",
+          "message": "Only 0 unique paying customer(s) in the last 30 days; minimum is 3."
+        },
+        {
+          "code": "LOW_SCORE",
+          "message": "Underwriting score 0/100 (rounded 0) is below the 40 minimum."
+        }
+      ],
+      "generated_at": "2026-12-18T07:16:10.709Z",
+      "metrics": {
+        "volume30_usdc": 0,
+        "count30": 0,
+        "unique_payers30": 0,
+        "largest_payer30": {
+          "address": null,
+          "amount_usdc": 0,
+          "share_pct": 0
+        },
+        "volume90_usdc": 0,
+        "count90": 0,
+        "unique_payers90": 0,
+        "payers30": [],
+        "sales30": [],
+        "sales90_count": 0,
+        "horizon_payments_total": 0,
+        "window_days": 30,
+        "as_of": "2026-12-18T07:16:10.709Z"
+      },
+      "thresholds": {
+        "minVolume30Usdc": 80,
+        "minPayments30": 3,
+        "minPayers30": 3,
+        "minScore": 40,
+        "volumeFullUsdc": 500,
+        "paymentsFull": 25,
+        "payersFull": 8,
+        "weightVolume": 30,
+        "weightPayments": 25,
+        "weightPayers": 25,
+        "weightConcentration": 20,
+        "limitPctOfV30": 0.3,
+        "limitPctOfV90": 0.15,
+        "limitPctOfPoolLiquidity": 0.8,
+        "factorBaseBps": 10500,
+        "factorSlopeBps": 7,
+        "splitBaseBps": 1000,
+        "splitSlopeBps": 5,
+        "offerTtlLedgers": 5000
+      },
+      "formula": "score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5",
+      "assumptions": [
+        "Only classic Horizon USDC payments to the merchant (Circle testnet USDC, self-payments excluded) are counted as sales.",
+        "Seeded testnet sales share one day; Horizon cannot be backdated, so v1 does not score day-to-day consistency (production adds a 90-day consistency term).",
+        "Largest-payer concentration with zero 30-day volume is treated as 100% (no diversification credit).",
+        "The offer is recomputed from public data; the admin sets the resulting terms on-chain with set_offer."
+      ],
+      "account_found": true,
+      "horizon_pages": 20,
+      "contract": {
+        "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+        "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH"
+      },
+      "pool_source": "soroban-rpc"
+    },
+    "test_log_tail": "test test::test_accept_advance_cannot_accept_twice ... ok\ntest test::test_accept_advance_disburses_and_records_owed ... ok\ntest test::test_accept_advance_insufficient_liquidity ... ok\ntest test::test_accept_advance_expired_offer ... ok\ntest test::test_accept_advance_over_limit ... ok\ntest test::test_accept_advance_without_offer ... ok\ntest test::test_constructor_state ... ok\ntest test::test_deposit_emits_event ... ok\ntest test::test_deposit_invalid_amount ... ok\ntest test::test_deposit_requires_auth - should panic ... ok\ntest test::test_first_deposit_mints_one_to_one ... ok\ntest test::test_full_lifecycle_lp_earns_fee ... ok\ntest test::test_invariant_cash_plus_receivable_across_lifecycle ... ok\ntest test::test_new_advance_after_repay_requires_new_offer ... ok\ntest test::test_pay_rejects_zero_amount ... ok\ntest test::test_pay_split_capped_by_owed_then_stops ... ok\ntest test::test_pay_splits_sale_atomically ... ok\ntest test::test_pay_without_advance_passes_through ... ok\ntest test::test_repay_partial_full_and_guards ... ok\ntest test::test_second_lp_deposits_at_nav_with_accrued_fee ... ok\ntest test::test_set_offer_and_view ... ok\ntest test::test_set_max_utilization_admin_and_guard ... ok\ntest test::test_set_offer_requires_admin ... ok\ntest test::test_set_offer_validation ... ok\ntest test::test_share_math_rounds_down ... ok\ntest test::test_utilization_cap_enforced ... ok\ntest test::test_withdraw_invalid_shares ... ok\ntest test::test_utilization_cap_respects_lowered_setting ... ok\ntest test::test_withdraw_limited_by_liquidity ... ok\n\ntest result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.95s\n\n   Doc-tests restock_pool\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\nEXIT=0\n",
+    "seed_demo_log_tail": "  customer-09 (GAJ4CB…): creating USDC trustline\n  customer-09 (GAJ4CB…): buying 27.0000000 USDC via DEX path payment (max 405.0000000 XLM)\n    tx 9271459a540fa9a370b046d4527f575fdb5e190584fe5609be41cf95f8dfe53a (ledger 6310850)\n  customer-09 (GAJ4CB…): now 27.0000000 USDC\nfriendbot funding GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L\n  newmerchant GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L funded (no sales history)\n  customer: buying 15.0000000 USDC via DEX path payment (max 225.0000000 XLM)\n    tx d448b32382e0e1de4895986b25998697881c93ff637b11b7be0be2d2f0c2e4f2 (ledger 6310852)\n  customer: now 20.0000000 USDC\n  lp: 105.0000000 USDC already (target 100.0000000)\n\n[seed] seeding 27 USDC sales payments (460 USDC across 9 payers)\n  5/27 sales submitted (last tx 4d2562a7c39b…)\n  10/27 sales submitted (last tx 2e2b2919bb44…)\n  15/27 sales submitted (last tx 5eb9ab9762a8…)\n  20/27 sales submitted (last tx 1b9f6da2db4f…)\n  25/27 sales submitted (last tx 9b077b237a0e…)\n  27/27 sales submitted (last tx 23db5d56c58b…)\n\n[1/5] LP deposits 100 USDC\n  tx e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34 (ledger 6310880); shares 100.0000000; pool TVL 100.0000000\n[2/5] Underwriting merchant from Horizon sales history + live pool\n  decision APPROVED; score 94.99 -> 95; V30 460 USDC, N30 27, U30 9\n  offer: limit 69 USDC, factor 10535 bps, split 1025 bps, expires 6315880\n[3/5] Admin sets on-chain offer from underwriting output\n  tx 91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997 (ledger 6310883); limit 69.0000000, factor 10535, split 1025, score 95\n[4/5] Merchant accepts 50 USDC advance\n  tx 38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c (ledger 6310885); advance #2, principal 50.0000000, owed 52.6750000\n[5/5] Checkout sale 1: customer pays 10 USDC through pay()\n  tx 3f465d3349c1a987607e522927ed6236cbdbfbc79e5a5db3f64b35a58a150d54 (ledger 6310887); repaid 1.0250000 to pool, 8.9750000 to merchant, owed 51.6500000\n[5/5] Checkout sale 2: customer pays 10 USDC through pay()\n  tx 78aefcacb2e7692da6e536385cf5e17c643e7a1de311408eee8284a385f974bb (ledger 6310889); repaid 1.0250000 to pool, 8.9750000 to merchant, owed 50.6250000\n\nP2 seed complete.\n  seeded sales: 27 payments, 460 USDC, 9 payers\n  underwriting: score 95, limit 69 USDC, factor 10535 bps, split 1025 bps\n  pool: TVL 102.6750000 USDC, cash 52.0500000, receivable 50.6250000, utilization 49.30%\n  advance #2: principal 50.0000000, owed 50.6250000\n  wrote deployments/testnet.json, deploy/underwrite.json, deploy/underwrite.txt\n"
+  },
+  "summary": {
+    "rust_tests_passed": 29,
+    "rust_tests_failed": 0,
+    "underwriting_tests_passed": 11,
+    "underwriting_tests_total": 11,
+    "verify_passed": 36,
+    "verify_total": 36,
+    "app_smoke": {
+      "passed": 5,
+      "total": 5,
+      "url": "https://restock-stellar-orbit.vercel.app"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+== 5. App smoke (https://restock-stellar-orbit.vercel.app) ==
+[PASS] GET / → 200 with expected content  status 200
+[PASS] GET /merchant → 200 with expected content  status 200
+[PASS] GET /lender → 200 with expected content  status 200
+[PASS] GET /judge → 200 with expected content  status 200
+[PASS] GET /proof → 200 with expected content  status 200
+
+== Summary ==
+36/36 verification checks passed, 0 failed.
+P1 on-chain checks: 21/21
+Rust tests: 29 passed, 0 failed (recorded)
+Underwriting tests: 11 passed, 0 failed
+App smoke: 5/5 pages
+Explorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH

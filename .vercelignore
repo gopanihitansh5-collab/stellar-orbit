@@ -1,0 +1,11 @@
+.keys
+target
+scout
+contracts
+Cargo.toml
+Cargo.lock
+.git
+node_modules
+.next
+.env
+.env.*

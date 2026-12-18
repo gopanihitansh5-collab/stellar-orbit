@@ -1,0 +1,34 @@
+Restock underwriting — v1 transparent merchant score
+merchant:   GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L
+generated:  2026-12-18T07:16:10.709Z
+decision:   REFUSED
+
+Score: 0.0 / 100  (on-chain offer score: 0)
+      0 / 30  30-day USDC sales volume — 0.00 USDC vs 500 USDC full score
+      0 / 25  30-day payment count — 0 payment(s) vs 25 full score
+      0 / 25  Unique paying customers — 0 payer(s) vs 8 full score
+      0 / 20  Payer concentration — largest payer is 100% of 30-day volume
+
+30-day sales history (Horizon /accounts/{merchant}/payments, USDC only, self-payments excluded)
+  volume V30:       0.00 USDC
+  payments N30:     0
+  unique payers U30:0
+  largest payer C:  n/a
+  volume V90:       0.00 USDC (0 payments)
+
+Offer
+  limit:            0.00 USDC  [90-day volume (0.15 × V90)]
+    0.30*V30 = 0.00, 0.15*V90 = 0.00, 0.80*pool = 41.64
+  factor:           11200 bps (1.1200x; total fee 12.00%)
+  repayment split:  1500 bps (15.00% of every sale)
+  score:            0
+  expires_ledger:   6315902
+  pool:             TVL 102.68 USDC, available 52.05, receivable 50.63, utilization 49.3% / 80.0% max
+
+Refusal reasons:
+  - [INSUFFICIENT_HISTORY] 30-day USDC sales volume is 0.00 USDC; minimum is 80.00 USDC.
+  - [INSUFFICIENT_HISTORY] Only 0 USDC sale payment(s) in the last 30 days; minimum is 3.
+  - [INSUFFICIENT_HISTORY] Only 0 unique paying customer(s) in the last 30 days; minimum is 3.
+  - [LOW_SCORE] Underwriting score 0/100 (rounded 0) is below the 40 minimum.
+
+Formula: score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5

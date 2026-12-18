@@ -1,0 +1,142 @@
+{
+  "tool": "restock-underwrite/1",
+  "version": "v1",
+  "network": "testnet",
+  "merchant": "GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L",
+  "decision": "REFUSED",
+  "score": {
+    "raw": 0,
+    "value": 0,
+    "max": 100,
+    "breakdown": [
+      {
+        "key": "volume",
+        "label": "30-day USDC sales volume",
+        "points": 0,
+        "max": 30,
+        "detail": "0.00 USDC vs 500 USDC full score"
+      },
+      {
+        "key": "payments",
+        "label": "30-day payment count",
+        "points": 0,
+        "max": 25,
+        "detail": "0 payment(s) vs 25 full score"
+      },
+      {
+        "key": "payers",
+        "label": "Unique paying customers",
+        "points": 0,
+        "max": 25,
+        "detail": "0 payer(s) vs 8 full score"
+      },
+      {
+        "key": "concentration",
+        "label": "Payer concentration",
+        "points": 0,
+        "max": 20,
+        "detail": "largest payer is 100% of 30-day volume"
+      }
+    ]
+  },
+  "offer": {
+    "limit_usdc": 0,
+    "limit_units": "0",
+    "factor_bps": 11200,
+    "fee_bps": 1200,
+    "factor_x": 1.12,
+    "split_bps": 1500,
+    "split_pct": 15,
+    "score": 0,
+    "expires_ledger": 6315902
+  },
+  "limit_breakdown": {
+    "thirty_pct_v30_usdc": 0,
+    "fifteen_pct_v90_usdc": 0,
+    "eighty_pct_pool_usdc": 41.64,
+    "merchant_limit_usdc": 0,
+    "binding": "90-day volume (0.15 × V90)"
+  },
+  "pool": {
+    "total_assets_usdc": 102.675,
+    "available_liquidity_usdc": 52.05,
+    "total_receivable_usdc": 50.625,
+    "utilization_bps": 4930,
+    "max_utilization_bps": 8000,
+    "utilization_pct": 49.3,
+    "max_utilization_pct": 80
+  },
+  "refusal_reasons": [
+    {
+      "code": "INSUFFICIENT_HISTORY",
+      "message": "30-day USDC sales volume is 0.00 USDC; minimum is 80.00 USDC."
+    },
+    {
+      "code": "INSUFFICIENT_HISTORY",
+      "message": "Only 0 USDC sale payment(s) in the last 30 days; minimum is 3."
+    },
+    {
+      "code": "INSUFFICIENT_HISTORY",
+      "message": "Only 0 unique paying customer(s) in the last 30 days; minimum is 3."
+    },
+    {
+      "code": "LOW_SCORE",
+      "message": "Underwriting score 0/100 (rounded 0) is below the 40 minimum."
+    }
+  ],
+  "generated_at": "2026-12-18T07:16:10.709Z",
+  "metrics": {
+    "volume30_usdc": 0,
+    "count30": 0,
+    "unique_payers30": 0,
+    "largest_payer30": {
+      "address": null,
+      "amount_usdc": 0,
+      "share_pct": 0
+    },
+    "volume90_usdc": 0,
+    "count90": 0,
+    "unique_payers90": 0,
+    "payers30": [],
+    "sales30": [],
+    "sales90_count": 0,
+    "horizon_payments_total": 0,
+    "window_days": 30,
+    "as_of": "2026-12-18T07:16:10.709Z"
+  },
+  "thresholds": {
+    "minVolume30Usdc": 80,
+    "minPayments30": 3,
+    "minPayers30": 3,
+    "minScore": 40,
+    "volumeFullUsdc": 500,
+    "paymentsFull": 25,
+    "payersFull": 8,
+    "weightVolume": 30,
+    "weightPayments": 25,
+    "weightPayers": 25,
+    "weightConcentration": 20,
+    "limitPctOfV30": 0.3,
+    "limitPctOfV90": 0.15,
+    "limitPctOfPoolLiquidity": 0.8,
+    "factorBaseBps": 10500,
+    "factorSlopeBps": 7,
+    "splitBaseBps": 1000,
+    "splitSlopeBps": 5,
+    "offerTtlLedgers": 5000
+  },
+  "formula": "score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5",
+  "assumptions": [
+    "Only classic Horizon USDC payments to the merchant (Circle testnet USDC, self-payments excluded) are counted as sales.",
+    "Seeded testnet sales share one day; Horizon cannot be backdated, so v1 does not score day-to-day consistency (production adds a 90-day consistency term).",
+    "Largest-payer concentration with zero 30-day volume is treated as 100% (no diversification credit).",
+    "The offer is recomputed from public data; the admin sets the resulting terms on-chain with set_offer."
+  ],
+  "account_found": true,
+  "horizon_pages": 20,
+  "contract": {
+    "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH"
+  },
+  "pool_source": "soroban-rpc"
+}

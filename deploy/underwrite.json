@@ -1,0 +1,343 @@
+{
+  "tool": "restock-underwrite/1",
+  "version": "v1",
+  "network": "testnet",
+  "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+  "decision": "APPROVED",
+  "score": {
+    "raw": 94.99,
+    "value": 95,
+    "max": 100,
+    "breakdown": [
+      {
+        "key": "volume",
+        "label": "30-day USDC sales volume",
+        "points": 27.6,
+        "max": 30,
+        "detail": "460.00 USDC vs 500 USDC full score"
+      },
+      {
+        "key": "payments",
+        "label": "30-day payment count",
+        "points": 25,
+        "max": 25,
+        "detail": "27 payment(s) vs 25 full score"
+      },
+      {
+        "key": "payers",
+        "label": "Unique paying customers",
+        "points": 25,
+        "max": 25,
+        "detail": "9 payer(s) vs 8 full score"
+      },
+      {
+        "key": "concentration",
+        "label": "Payer concentration",
+        "points": 17.4,
+        "max": 20,
+        "detail": "largest payer is 13% of 30-day volume"
+      }
+    ]
+  },
+  "offer": {
+    "limit_usdc": 69,
+    "limit_units": "690000000",
+    "factor_bps": 10535,
+    "fee_bps": 535,
+    "factor_x": 1.0535,
+    "split_bps": 1025,
+    "split_pct": 10.25,
+    "score": 95,
+    "expires_ledger": 6315880
+  },
+  "limit_breakdown": {
+    "thirty_pct_v30_usdc": 138,
+    "fifteen_pct_v90_usdc": 69,
+    "eighty_pct_pool_usdc": 80,
+    "merchant_limit_usdc": 69,
+    "binding": "90-day volume (0.15 × V90)"
+  },
+  "pool": {
+    "total_assets_usdc": 100,
+    "available_liquidity_usdc": 100,
+    "total_receivable_usdc": 0,
+    "utilization_bps": 0,
+    "max_utilization_bps": 8000,
+    "utilization_pct": 0,
+    "max_utilization_pct": 80
+  },
+  "refusal_reasons": [],
+  "generated_at": "2026-12-18T07:14:20.947Z",
+  "metrics": {
+    "volume30_usdc": 460,
+    "count30": 27,
+    "unique_payers30": 9,
+    "largest_payer30": {
+      "address": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+      "amount_usdc": 60,
+      "share_pct": 13.04
+    },
+    "volume90_usdc": 460,
+    "count90": 27,
+    "unique_payers90": 9,
+    "payers30": [
+      {
+        "address": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+        "amount_usdc": 60,
+        "count": 4,
+        "share_pct": 13.04
+      },
+      {
+        "address": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+        "amount_usdc": 60,
+        "count": 3,
+        "share_pct": 13.04
+      },
+      {
+        "address": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+        "amount_usdc": 60,
+        "count": 3,
+        "share_pct": 13.04
+      },
+      {
+        "address": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+        "amount_usdc": 57,
+        "count": 4,
+        "share_pct": 12.39
+      },
+      {
+        "address": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+        "amount_usdc": 54,
+        "count": 3,
+        "share_pct": 11.74
+      },
+      {
+        "address": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+        "amount_usdc": 52,
+        "count": 4,
+        "share_pct": 11.3
+      },
+      {
+        "address": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+        "amount_usdc": 50,
+        "count": 2,
+        "share_pct": 10.87
+      },
+      {
+        "address": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+        "amount_usdc": 40,
+        "count": 2,
+        "share_pct": 8.7
+      },
+      {
+        "address": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+        "amount_usdc": 27,
+        "count": 2,
+        "share_pct": 5.87
+      }
+    ],
+    "sales30": [
+      {
+        "created_at": "2026-12-18T07:14:10Z",
+        "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+        "amount_usdc": 10,
+        "tx": "23db5d56c58b90451eb92fcbf23b9a63aa365631a49db3f78e4b876f759781c7"
+      },
+      {
+        "created_at": "2026-12-18T07:14:05Z",
+        "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+        "amount_usdc": 12,
+        "tx": "bc6ac0568ef256683c83d3d86bcaebc2968ef0e49545c02c9c213d1dbf83f78a"
+      },
+      {
+        "created_at": "2026-12-18T07:14:00Z",
+        "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+        "amount_usdc": 10,
+        "tx": "9b077b237a0e37c5dd75adad076bc804f8e5accdf73e040f238b9764151c0e56"
+      },
+      {
+        "created_at": "2026-12-18T07:13:55Z",
+        "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+        "amount_usdc": 12,
+        "tx": "7945aa8b8dbaee400c2e02a1e8b9a64f35b405bf29eef34e209bd268e3b30ba9"
+      },
+      {
+        "created_at": "2026-12-18T07:13:50Z",
+        "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+        "amount_usdc": 15,
+        "tx": "496a3e229fb6c8624787021a8982d8d4c348b8445da0a6df88f6e4f39895d712"
+      },
+      {
+        "created_at": "2026-12-18T07:13:45Z",
+        "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+        "amount_usdc": 14,
+        "tx": "06aebe0943d77c188156f31515e95296e5031e32260a57bd8198abc24f917c09"
+      },
+      {
+        "created_at": "2026-12-18T07:13:40Z",
+        "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+        "amount_usdc": 12,
+        "tx": "c62f92fda0a687a62ea0401a7c99269d636d162b4ba8d9a2387624170079ee8a"
+      },
+      {
+        "created_at": "2026-12-18T07:13:35Z",
+        "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+        "amount_usdc": 14,
+        "tx": "1b9f6da2db4f354436fc50801e6f4196a522bb704ec3d0f6ea3cb616e32eaac2"
+      },
+      {
+        "created_at": "2026-12-18T07:13:30Z",
+        "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+        "amount_usdc": 12,
+        "tx": "3b4f7a0b82db4f1af949a55460e51efd8867e270cb97796b5ba21ddf8123e434"
+      },
+      {
+        "created_at": "2026-12-18T07:13:25Z",
+        "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+        "amount_usdc": 13,
+        "tx": "19d73e3f115703835d9d9149d9a265c2d783bdb09f0ec8da58a482c7b7cb1bc7"
+      },
+      {
+        "created_at": "2026-12-18T07:13:20Z",
+        "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+        "amount_usdc": 16,
+        "tx": "c7852df95adcab27b421ec87d3d96d8ca2cd2a6ff8405dc6a0bea71a75fa0331"
+      },
+      {
+        "created_at": "2026-12-18T07:13:15Z",
+        "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+        "amount_usdc": 20,
+        "tx": "d6326005fcd3cd6f4ae18e4f69aa13ca2213f2b6f0b341e39996fb1e2c825bda"
+      },
+      {
+        "created_at": "2026-12-18T07:13:10Z",
+        "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+        "amount_usdc": 20,
+        "tx": "5eb9ab9762a84658e09d6a490b80695316bb3602ddd94ac0a7d7788ba027e2a8"
+      },
+      {
+        "created_at": "2026-12-18T07:13:05Z",
+        "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+        "amount_usdc": 20,
+        "tx": "23048727094696aa41c5ce75dc7ff24b0367e84730afd9b88082a63a82cf7b5f"
+      },
+      {
+        "created_at": "2026-12-18T07:13:00Z",
+        "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+        "amount_usdc": 18,
+        "tx": "28617e65dc160e0ad00aa0330660f0d4128e1d3cb82818f744636e0b9a3f04e2"
+      },
+      {
+        "created_at": "2026-12-18T07:12:55Z",
+        "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+        "amount_usdc": 15,
+        "tx": "7d8a2741f7d401b6d2baf6fa30f1ccf02498ce74f74e8791710d51bc34f6a8d5"
+      },
+      {
+        "created_at": "2026-12-18T07:12:50Z",
+        "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+        "amount_usdc": 16,
+        "tx": "e4d03e66e7547ca51319e56293d190d6ef9ec5a29e1d082eb2717edc836f9bcd"
+      },
+      {
+        "created_at": "2026-12-18T07:12:45Z",
+        "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+        "amount_usdc": 14,
+        "tx": "2e2b2919bb4466a04e37f801ef0aaee4b1b8bfbda2fa78e3f25f6940e0170796"
+      },
+      {
+        "created_at": "2026-12-18T07:12:40Z",
+        "payer": "GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR",
+        "amount_usdc": 14,
+        "tx": "b6dfce1e8a6938fde763eb765c4193b02a428e520c813991e5f5b54223aea0bf"
+      },
+      {
+        "created_at": "2026-12-18T07:12:35Z",
+        "payer": "GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z",
+        "amount_usdc": 24,
+        "tx": "87c653b6ed2f29a40e178a04245fbde467d9f3f6bfeb170f1ba314acf3d11e7d"
+      },
+      {
+        "created_at": "2026-12-18T07:12:30Z",
+        "payer": "GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD",
+        "amount_usdc": 30,
+        "tx": "370c5bbb010a3af03de2b21d4084ebe5cc792fd8464cf568055040216b0cb44e"
+      },
+      {
+        "created_at": "2026-12-18T07:12:25Z",
+        "payer": "GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT",
+        "amount_usdc": 28,
+        "tx": "c6d163d760e2d76b69c1fad5132c122e79f712349aedcdd4bcc036c281002ca1"
+      },
+      {
+        "created_at": "2026-12-18T07:12:20Z",
+        "payer": "GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR",
+        "amount_usdc": 25,
+        "tx": "4d2562a7c39ba687259adcd4c00aef973d23bf1959ee492643aef30c6a1bdee8"
+      },
+      {
+        "created_at": "2026-12-18T07:12:15Z",
+        "payer": "GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY",
+        "amount_usdc": 22,
+        "tx": "a6ba99bafcbaec0d3eb192cdc5f6ffc1b8d57c4527ac642ebc0c3885a1a0a3b1"
+      },
+      {
+        "created_at": "2026-12-18T07:12:10Z",
+        "payer": "GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD",
+        "amount_usdc": 20,
+        "tx": "436116ce87d9ea4d5a7cb035e4405f3454b65b7ea6b9d216c18b8f91822eadb3"
+      },
+      {
+        "created_at": "2026-12-18T07:12:05Z",
+        "payer": "GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR",
+        "amount_usdc": 18,
+        "tx": "35404a1e76ae1e18aeceed7c88f710d4e6d9a26ee501084a8cde92ec8f1631c5"
+      },
+      {
+        "created_at": "2026-12-18T07:12:00Z",
+        "payer": "GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP",
+        "amount_usdc": 16,
+        "tx": "cc463eded1e6f09956736d43efb6781f300e2b69ab1f8fd6e0a08c4a21a34d37"
+      }
+    ],
+    "sales90_count": 27,
+    "horizon_payments_total": 27,
+    "window_days": 30,
+    "as_of": "2026-12-18T07:14:20.947Z"
+  },
+  "thresholds": {
+    "minVolume30Usdc": 80,
+    "minPayments30": 3,
+    "minPayers30": 3,
+    "minScore": 40,
+    "volumeFullUsdc": 500,
+    "paymentsFull": 25,
+    "payersFull": 8,
+    "weightVolume": 30,
+    "weightPayments": 25,
+    "weightPayers": 25,
+    "weightConcentration": 20,
+    "limitPctOfV30": 0.3,
+    "limitPctOfV90": 0.15,
+    "limitPctOfPoolLiquidity": 0.8,
+    "factorBaseBps": 10500,
+    "factorSlopeBps": 7,
+    "splitBaseBps": 1000,
+    "splitSlopeBps": 5,
+    "offerTtlLedgers": 5000
+  },
+  "formula": "score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5",
+  "assumptions": [
+    "Only classic Horizon USDC payments to the merchant (Circle testnet USDC, self-payments excluded) are counted as sales.",
+    "Seeded testnet sales share one day; Horizon cannot be backdated, so v1 does not score day-to-day consistency (production adds a 90-day consistency term).",
+    "Largest-payer concentration with zero 30-day volume is treated as 100% (no diversification credit).",
+    "The offer is recomputed from public data; the admin sets the resulting terms on-chain with set_offer."
+  ],
+  "account_found": true,
+  "horizon_pages": 20,
+  "contract": {
+    "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH"
+  },
+  "pool_source": "soroban-rpc"
+}

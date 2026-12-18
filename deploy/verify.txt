@@ -1,5 +1,9 @@
+Restock verification — 2026-12-18T07:55:50.603Z
+contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+
+== 1. P1 on-chain verification (scripts/verify-p1.mjs) ==
 Restock P1 verification — contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
-network testnet · 2026-12-18T05:57:09.968Z
+network testnet · 2026-12-18T07:55:58.353Z
 
 [PASS] wasm sha256 == deployment wasm_hash
 [PASS] deploy.upload_wasm  8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101  ledger 6309924
@@ -18,9 +22,55 @@ network testnet · 2026-12-18T05:57:09.968Z
 [PASS] flow.6.lp_withdraw  036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710  ledger 6309945
 [PASS] admin() == deployer/admin account
 [PASS] usdc() == USDC SAC
-[PASS] final total_assets == 0
-[PASS] final total_shares == 0
-[PASS] final total_receivable == 0
+[PASS] P1 recorded final_state ended empty (assets/shares/receivable = 0)
+[PASS] live total_assets == USDC cash + total_receivable
+[PASS] live utilization_bps matches receivable/assets and is within cap
+[PASS] live share/asset invariant holds
 
-20/20 checks passed, 0 failed.
+21/21 checks passed, 0 failed.
+Explorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+
+== 2. P2 on-chain verification ==
+[PASS] all P2 flow transactions successful on Horizon  5/5
+[PASS] all seeded sales transactions successful on Horizon  27/27
+[PASS] underwriting recomputed from Horizon matches recorded offer and on-chain set_offer  score 94.99→95, limit 69, factor 10535, split 1025
+[PASS] live total_assets == pool USDC cash + total_receivable  1026750000 == 520500000 + 506250000
+[PASS] live utilization matches receivable/assets and is within cap  4930 bps (expected 4930, max 8000)
+[PASS] live pool state matches recorded P2 final_state  TVL 102.675 USDC, cash 52.05, receivable 50.625
+[PASS] LP shares match recorded P2 final_state (100 shares)  1000000000 units
+[PASS] live active advance matches recorded P2 final_state  advance #2, principal 50, owed 50.625
+
+== 3. Underwriting unit tests (node --test scripts/underwriting.test.mjs) ==
+ok 1 - filters only incoming Circle USDC payment ops, excluding self-payments
+ok 2 - aggregates 30/90 day windows and concentration
+ok 3 - score matches documented formula for seeded history
+ok 4 - approved offer matches on-chain parameters and pool cap
+ok 5 - pool liquidity caps the offer
+ok 6 - refuses insufficient history with explicit reasons
+ok 7 - refuses over-utilized pool even for a strong merchant
+ok 8 - refuses when pool has no liquidity or pool state is unknown
+ok 9 - refusal for thin history reports low score
+ok 10 - empty merchant scores 0 and is refused
+ok 11 - report renders human-readable text and JSON-safe numbers
+# tests 11
+# pass 11
+# fail 0
+[PASS] underwriting unit tests  11 passed, 0 failed
+
+== 4. Rust contract tests (recorded deploy/test.log) ==
+[PASS] rust contract tests (cargo test --workspace)  29 passed, 0 failed
+
+== 5. App smoke (https://restock-stellar-orbit.vercel.app) ==
+[PASS] GET / → 200 with expected content  status 200
+[PASS] GET /merchant → 200 with expected content  status 200
+[PASS] GET /lender → 200 with expected content  status 200
+[PASS] GET /judge → 200 with expected content  status 200
+[PASS] GET /proof → 200 with expected content  status 200
+
+== Summary ==
+36/36 verification checks passed, 0 failed.
+P1 on-chain checks: 21/21
+Rust tests: 29 passed, 0 failed (recorded)
+Underwriting tests: 11 passed, 0 failed
+App smoke: 5/5 pages
 Explorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH

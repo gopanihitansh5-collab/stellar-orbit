@@ -15,6 +15,7 @@ node_modules/
 .next/
 out/
 dist/
+.vercel/
 
 # OS / editor
 .DS_Store

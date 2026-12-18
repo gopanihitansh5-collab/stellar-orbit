@@ -1,0 +1,30 @@
+Restock underwriting — v1 transparent merchant score
+merchant:   GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK
+generated:  2026-12-18T07:14:20.947Z
+decision:   APPROVED
+
+Score: 95.0 / 100  (on-chain offer score: 95)
+   27.6 / 30  30-day USDC sales volume — 460.00 USDC vs 500 USDC full score
+     25 / 25  30-day payment count — 27 payment(s) vs 25 full score
+     25 / 25  Unique paying customers — 9 payer(s) vs 8 full score
+   17.4 / 20  Payer concentration — largest payer is 13% of 30-day volume
+
+30-day sales history (Horizon /accounts/{merchant}/payments, USDC only, self-payments excluded)
+  volume V30:       460.00 USDC
+  payments N30:     27
+  unique payers U30:9
+  largest payer C:  GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR — 60.00 USDC (13.0% of V30)
+  volume V90:       460.00 USDC (27 payments)
+
+Offer
+  limit:            69.00 USDC  [90-day volume (0.15 × V90)]
+    0.30*V30 = 138.00, 0.15*V90 = 69.00, 0.80*pool = 80.00
+  factor:           10535 bps (1.0535x; total fee 5.35%)
+  repayment split:  1025 bps (10.25% of every sale)
+  score:            95
+  expires_ledger:   6315880
+  pool:             TVL 100.00 USDC, available 100.00, receivable 0.00, utilization 0.0% / 80.0% max
+
+Refusal reasons: none
+
+Formula: score = 30*min(V30/500,1) + 25*min(N30/25,1) + 25*min(U30/8,1) + 20*(1-C); limit = min(0.30*V30, 0.15*V90, 0.80*pool_liquidity); factor_bps = 10500 + (100-score)*7; split_bps = 1000 + (100-score)*5

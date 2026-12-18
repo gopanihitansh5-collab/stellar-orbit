@@ -1,0 +1,85 @@
+Restock P2 seed-demo — 2026-12-18T07:09:30.821Z
+contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+merchant GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK
+
+[seed] funding 9 demo payer accounts + new merchant
+friendbot funding GCSNIHHVOFTS2YPSV4EHZCFODKUDSCE7PBUPKNTADTXU33AVPUQVCVJP
+  customer-01 (GCSNIH…): creating USDC trustline
+  customer-01 (GCSNIH…): buying 52.0000000 USDC via DEX path payment (max 780.0000000 XLM)
+    tx 276eaeebec7c5dd946b197772bebdf83135f1c5f103fead6a7ab17c6c0b059bd (ledger 6310826)
+  customer-01 (GCSNIH…): now 52.0000000 USDC
+friendbot funding GAXWKQAZDAXILT35KVHOXB36EOC2UEFCATXGBQR6WOYEKBNCUBHTONUR
+  customer-02 (GAXWKQ…): creating USDC trustline
+  customer-02 (GAXWKQ…): buying 60.0000000 USDC via DEX path payment (max 900.0000000 XLM)
+    tx 5c41c5caedcd74dc32c5b8bbe470c6695375e9b80efcb054dcdb9e148eb0a01b (ledger 6310829)
+  customer-02 (GAXWKQ…): now 60.0000000 USDC
+friendbot funding GCFCGM7SRDE5YMD4IMOIAAYUUL6XJFLD5YDI2DTOGOC3RIUSUNP3S3RD
+  customer-03 (GCFCGM…): creating USDC trustline
+  customer-03 (GCFCGM…): buying 57.0000000 USDC via DEX path payment (max 855.0000000 XLM)
+    tx 2c74683787fdb075fedea82bf8b7e0db6f43c1a9d102aa8f7cffc3fcc89761ee (ledger 6310832)
+  customer-03 (GCFCGM…): now 57.0000000 USDC
+friendbot funding GCMH63K3P7FWPSUB65TYDTS7KXDTQFHLIPD4KCLROYJ45CLKLXPNNNUY
+  customer-04 (GCMH63…): creating USDC trustline
+  customer-04 (GCMH63…): buying 54.0000000 USDC via DEX path payment (max 810.0000000 XLM)
+    tx f5f3a9a66a63e7ac0696b2b18df268cb2bda78cc58570d360035e97362a68546 (ledger 6310835)
+  customer-04 (GCMH63…): now 54.0000000 USDC
+friendbot funding GDFOBBVU65MW5FASCVO3KDFGUT5DLBUXFAIQV7CP4GGXHRA6KGIKS4JR
+  customer-05 (GDFOBB…): creating USDC trustline
+  customer-05 (GDFOBB…): buying 60.0000000 USDC via DEX path payment (max 900.0000000 XLM)
+    tx 83c286628cc41d938131a549243b1d66d003c6a7d686f0fcfb26910525991487 (ledger 6310838)
+  customer-05 (GDFOBB…): now 60.0000000 USDC
+friendbot funding GDXXQUFWUO3W6GTVQNREJZDQATGSRZWQ63TIQR4WTFTFPWSM7XIA2RTT
+  customer-06 (GDXXQU…): creating USDC trustline
+  customer-06 (GDXXQU…): buying 60.0000000 USDC via DEX path payment (max 900.0000000 XLM)
+    tx 42206cadecd056e29ae543702a0e0078fab688c3c3470bfe7d4264c473a9b25c (ledger 6310841)
+  customer-06 (GDXXQU…): now 60.0000000 USDC
+friendbot funding GA24ZIYCSRW22JUHJDP4TCPP5JEABR4SW6T2LGRFT4U7XNPCJ7U4I5ZD
+  customer-07 (GA24ZI…): creating USDC trustline
+  customer-07 (GA24ZI…): buying 50.0000000 USDC via DEX path payment (max 750.0000000 XLM)
+    tx 0a731791acbdb433bf3dbc782010ea74f5a172c3d09572fc25febee8bea94acf (ledger 6310844)
+  customer-07 (GA24ZI…): now 50.0000000 USDC
+friendbot funding GBETEG4GHSKB54S4LU7XH2TZJKSYZVXF34B2TKWJMEXIKYFPDGITKR4Z
+  customer-08 (GBETEG…): creating USDC trustline
+  customer-08 (GBETEG…): buying 40.0000000 USDC via DEX path payment (max 600.0000000 XLM)
+    tx c50021c72bd5634516d62bac541aab2977a9856115f8afa81994c3ad004700c8 (ledger 6310847)
+  customer-08 (GBETEG…): now 40.0000000 USDC
+friendbot funding GAJ4CBBLQMGNS7MSX5BHLBMBIBYU7UMNWGF4VUCVSE7JFQA7NH5FZOSR
+  customer-09 (GAJ4CB…): creating USDC trustline
+  customer-09 (GAJ4CB…): buying 27.0000000 USDC via DEX path payment (max 405.0000000 XLM)
+    tx 9271459a540fa9a370b046d4527f575fdb5e190584fe5609be41cf95f8dfe53a (ledger 6310850)
+  customer-09 (GAJ4CB…): now 27.0000000 USDC
+friendbot funding GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L
+  newmerchant GATWZFF4XP2RZN2CKKLT43EL24MHPMCPMMFHJTFWZZGOX3FEEWICPJ6L funded (no sales history)
+  customer: buying 15.0000000 USDC via DEX path payment (max 225.0000000 XLM)
+    tx d448b32382e0e1de4895986b25998697881c93ff637b11b7be0be2d2f0c2e4f2 (ledger 6310852)
+  customer: now 20.0000000 USDC
+  lp: 105.0000000 USDC already (target 100.0000000)
+
+[seed] seeding 27 USDC sales payments (460 USDC across 9 payers)
+  5/27 sales submitted (last tx 4d2562a7c39b…)
+  10/27 sales submitted (last tx 2e2b2919bb44…)
+  15/27 sales submitted (last tx 5eb9ab9762a8…)
+  20/27 sales submitted (last tx 1b9f6da2db4f…)
+  25/27 sales submitted (last tx 9b077b237a0e…)
+  27/27 sales submitted (last tx 23db5d56c58b…)
+
+[1/5] LP deposits 100 USDC
+  tx e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34 (ledger 6310880); shares 100.0000000; pool TVL 100.0000000
+[2/5] Underwriting merchant from Horizon sales history + live pool
+  decision APPROVED; score 94.99 -> 95; V30 460 USDC, N30 27, U30 9
+  offer: limit 69 USDC, factor 10535 bps, split 1025 bps, expires 6315880
+[3/5] Admin sets on-chain offer from underwriting output
+  tx 91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997 (ledger 6310883); limit 69.0000000, factor 10535, split 1025, score 95
+[4/5] Merchant accepts 50 USDC advance
+  tx 38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c (ledger 6310885); advance #2, principal 50.0000000, owed 52.6750000
+[5/5] Checkout sale 1: customer pays 10 USDC through pay()
+  tx 3f465d3349c1a987607e522927ed6236cbdbfbc79e5a5db3f64b35a58a150d54 (ledger 6310887); repaid 1.0250000 to pool, 8.9750000 to merchant, owed 51.6500000
+[5/5] Checkout sale 2: customer pays 10 USDC through pay()
+  tx 78aefcacb2e7692da6e536385cf5e17c643e7a1de311408eee8284a385f974bb (ledger 6310889); repaid 1.0250000 to pool, 8.9750000 to merchant, owed 50.6250000
+
+P2 seed complete.
+  seeded sales: 27 payments, 460 USDC, 9 payers
+  underwriting: score 95, limit 69 USDC, factor 10535 bps, split 1025 bps
+  pool: TVL 102.6750000 USDC, cash 52.0500000, receivable 50.6250000, utilization 49.30%
+  advance #2: principal 50.0000000, owed 50.6250000
+  wrote deployments/testnet.json, deploy/underwrite.json, deploy/underwrite.txt
