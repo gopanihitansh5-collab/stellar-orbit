@@ -1,9 +1,9 @@
-Restock verification — 2026-12-18T07:55:50.603Z
+Restock verification — 2026-12-18T08:18:02.519Z
 contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
 
 == 1. P1 on-chain verification (scripts/verify-p1.mjs) ==
 Restock P1 verification — contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
-network testnet · 2026-12-18T07:55:58.353Z
+network testnet · 2026-12-18T08:18:11.239Z
 
 [PASS] wasm sha256 == deployment wasm_hash
 [PASS] deploy.upload_wasm  8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101  ledger 6309924

@@ -1,7 +1,7 @@
 # Restock — Deployments (Stellar testnet)
 
-**Phase 2 status: complete** (2026-12-18 UTC). Testnet only — no mainnet, no real funds.
-Phase 1 deployed the contract and ran the full loop to an empty pool; Phase 2 seeds real sales history, adds the underwriting CLI and runs a live, partially repaid advance on the same contract. Machine-readable source of truth: [`deployments/testnet.json`](./deployments/testnet.json). App: <https://restock-stellar-orbit.vercel.app> ([`deployments/app.json`](./deployments/app.json)).
+**Phase 3 status: complete** (2026-12-18 UTC). Testnet only — no mainnet, no real funds.
+Phase 1 deployed the contract and ran the full loop to an empty pool; Phase 2 seeds real sales history, adds the underwriting CLI and runs a live, partially repaid advance on the same contract. Phase 3 adds property-based invariant tests (`contracts/restock-pool/tests/invariants.rs`), a GitHub Actions CI workflow, [`JUDGE.md`](./JUDGE.md) and [`llms.txt`](./llms.txt); on-chain state is unchanged from P2. Machine-readable source of truth: [`deployments/testnet.json`](./deployments/testnet.json). App: <https://restock-stellar-orbit.vercel.app> ([`deployments/app.json`](./deployments/app.json)).
 
 ## RestockPool contract
 
@@ -76,7 +76,7 @@ P2 runs on the same `RestockPool` contract after the P1 loop left the pool empty
 | Field | Value |
 |---|---|
 | Method | 9 fresh demo customer accounts (`.keys/demo-accounts.json`, gitignored; funded via Friendbot + DEX XLM→USDC) send **classic** USDC `payment` operations to the merchant |
-| Payments | **27** transactions, ledgers 6310852–6310878 |
+| Payments | **27** transactions, ledgers 6310853–6310879 |
 | Volume | **460.00 USDC** (V30 = V90 = 460) |
 | Unique payers | **9**; largest payer 60 USDC = 13.04% of volume |
 | Per-payer totals | 52, 60, 57, 54, 60, 60, 50, 40, 27 USDC |
@@ -117,11 +117,13 @@ A 10th fresh account, `new-merchant-no-history` (`GATWZFF4XP2RZN2CKKLT43EL24MHPM
 ## Verification
 
 - **Unit tests:** `cargo test --workspace` → **29 passed, 0 failed** (log: [`deploy/test.log`](./deploy/test.log)). Covers share math (first deposit, NAV for later LPs, floor rounding), deposit/withdraw, advance disbursement and `owed = principal × factor`, atomic sale split, split capped by `owed` then stopping, no-advance pass-through, partial/full repay, utilization cap (exact 8,000 bps boundary, lowered cap, 0 bps), double-accept block, offer consumption, admin guards, auth requirement (`deposit` requires LP auth), events, and the `total_assets = cash + receivable` invariant across the lifecycle. Refusal/guard errors covered: `OfferExpired`, `NoOffer`, `OverLimit`, `InsufficientLiquidity` (cash and utilization), `AdvanceActive`, `NoActiveAdvance`, `InvalidAmount`, `InvalidFactor`, `SplitTooHigh`, `InvalidExpiry`, `InvalidUtilization`, `Unauthorized`.
+- **Property tests (P3):** `CARGO_BUILD_JOBS=1 cargo test --workspace` → **29 unit + 3 proptests passed, 0 failed** (log: [`deploy/test-p3.log`](./deploy/test-p3.log)); proptest 1.12, 24 cases per property = 72 generated scenarios in `contracts/restock-pool/tests/invariants.rs`. Properties: (1) random action sequences (`set_offer`/`deposit`/`withdraw`/`accept_advance`/`pay`/`repay`) preserve `total_assets == cash + receivable`, `receivable == owed >= 0`, LP share sum, USDC conservation across LP1+LP2+merchant+customer+pool, `repaid <= sale`, split stopping at zero, NAV share math and bounded withdrawals; (2) accepted advances never breach `max_utilization_bps` and cap/limit/cash violations are rejected with state unchanged; (3) withdrawals pay at most pro-rata NAV and never exceed pool cash.
+- **CI (P3):** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs Rust tests (`CARGO_BUILD_JOBS=1`), Node underwriting tests and `npm run build`; YAML validated, all three commands pass locally, no secrets.
 - **Underwriting unit tests:** `node --test scripts/underwriting.test.mjs` → **11 passed, 0 failed** (formula, seeded score 94.99→95, limit 69, factor 10,535, split 1,025, pool cap, insufficient history, low score, over-utilization, empty/unknown pool, text report).
 - **P1 verification:** `node scripts/verify-p1.mjs` → **21/21 checks passed**: local wasm SHA-256 matches the recorded wasm hash, all 15 recorded P1 transactions (upload, deploy, 6 funding, 6 flow) are `successful` on testnet, `admin()`/`usdc()` match, P1 recorded final_state ended empty, and live invariants hold (`total_assets = USDC cash + total_receivable`, utilization formula + cap, share/asset invariant).
 - **Full verification:** `npm run verify` → **36/36 checks passed** (21 P1 + 8 P2 + underwriting unit tests + Rust test log + 5 app pages; log: [`deploy/verify.txt`](./deploy/verify.txt), summary: [`deploy/verify-summary.json`](./deploy/verify-summary.json)). P2 checks: 5/5 flow txs successful, 27/27 seeded sales successful, underwriting recomputed from Horizon matches recorded offer and on-chain `set_offer`, live pool invariant, utilization, recorded final_state, LP shares, active advance.
 - **Wasm build:** `STELLAR_CLI_VERSION=30.1.0 cargo build --target wasm32v1-none --release -p restock-pool` (log: [`deploy/build-wasm.log`](./deploy/build-wasm.log)); `stellar contract build` is the canonical equivalent (see tooling note).
-- **Logs:** [`deploy/funding.log`](./deploy/funding.log) (friendbot, trustlines, DEX USDC purchases), [`deploy/deploy.log`](./deploy/deploy.log) (wasm upload + deploy), [`deploy/demo.log`](./deploy/demo.log), [`deploy/seed-demo.log`](./deploy/seed-demo.log), [`deploy/underwrite.txt`](./deploy/underwrite.txt) / [`.json`](./deploy/underwrite.json), [`deploy/underwrite-refused.txt`](./deploy/underwrite-refused.txt), [`deploy/test.log`](./deploy/test.log), [`deploy/build-wasm.log`](./deploy/build-wasm.log), [`deploy/verify.txt`](./deploy/verify.txt), [`deploy/verify-summary.json`](./deploy/verify-summary.json), [`deploy/app-smoke.txt`](./deploy/app-smoke.txt).
+- **Logs:** [`deploy/funding.log`](./deploy/funding.log) (friendbot, trustlines, DEX USDC purchases), [`deploy/deploy.log`](./deploy/deploy.log) (wasm upload + deploy), [`deploy/demo.log`](./deploy/demo.log), [`deploy/seed-demo.log`](./deploy/seed-demo.log), [`deploy/underwrite.txt`](./deploy/underwrite.txt) / [`.json`](./deploy/underwrite.json), [`deploy/underwrite-refused.txt`](./deploy/underwrite-refused.txt), [`deploy/test.log`](./deploy/test.log), [`deploy/test-p3.log`](./deploy/test-p3.log), [`deploy/build-wasm.log`](./deploy/build-wasm.log), [`deploy/verify.txt`](./deploy/verify.txt), [`deploy/verify-summary.json`](./deploy/verify-summary.json), [`deploy/app-smoke.txt`](./deploy/app-smoke.txt).
 
 ## Tooling note (honest)
 

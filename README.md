@@ -6,11 +6,13 @@
 
 Built for **Stellar Hacks: Full Orbit** (DoraHacks, Stellar Development Foundation) · Deadline 2026-12-29 20:00 UTC.
 
-## Live demo — Phase 2 complete
+## Live demo — Phase 3 complete
 
 **App:** <https://restock-stellar-orbit.vercel.app> · **Judge console:** <https://restock-stellar-orbit.vercel.app/judge> · **Merchant:** [/merchant](https://restock-stellar-orbit.vercel.app/merchant) · **Lender:** [/lender](https://restock-stellar-orbit.vercel.app/lender) · **Raw proof:** [/proof](https://restock-stellar-orbit.vercel.app/proof)
 
-The `RestockPool` Soroban contract is deployed on Stellar testnet and has executed the full credit loop with **Circle testnet USDC**. Phase 2 adds transparent underwriting from Horizon, 27 seeded on-chain sales, a live partially repaid advance, and a Next.js console that renders live contract state.
+The `RestockPool` Soroban contract is deployed on Stellar testnet and has executed the full credit loop with **Circle testnet USDC**. Phase 2 added transparent underwriting from Horizon, 27 seeded on-chain sales, a live partially repaid advance, and a Next.js console that renders live contract state. Phase 3 adds property-based accounting invariants, GitHub Actions CI, [`JUDGE.md`](./JUDGE.md), [`llms.txt`](./llms.txt) and a tracked-file secret scan.
+
+**CI:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) runs Rust tests (`CARGO_BUILD_JOBS=1`), Node underwriting tests and the Next.js production build on push/PR with no deploy or network secrets. All three commands pass locally (see [`deploy/test-p3.log`](./deploy/test-p3.log) and the run summary below); the Actions badge appears once the repository is public.
 
 | Item | Value |
 |---|---|
@@ -19,11 +21,11 @@ The `RestockPool` Soroban contract is deployed on Stellar testnet and has execut
 | **Asset** | Circle testnet USDC SAC `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` (`USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`, 7 decimals) |
 | **P1 loop** | LP deposit 100 USDC → offer (limit 60, factor 1.10×, split 10%) → advance 50 USDC (owed 55) → 10 USDC sale split (1 pool / 9 merchant) → repay 54 → LP withdraws 105 USDC (pool empty) |
 | **P2 live state** | 27 seeded sales (460 USDC, 9 payers) → underwriting score **95/100** → offer limit **69 USDC**, factor **1.0535×**, split **10.25%** → LP deposits 100 USDC → merchant draws 50 USDC (owed 52.675) → two 10 USDC sales split 1.025 pool / 8.975 merchant → **owed 50.625 USDC**, pool TVL **102.675 USDC** (52.05 liquid + 50.625 receivable), utilization 49.3% |
-| **Tests** | 29 Rust contract tests + 11 underwriting unit tests, all passing |
+| **Tests** | 29 Rust unit tests + 3 proptests (24 cases each = 72 generated scenarios) + 11 Node underwriting tests, all passing (`cargo test --workspace` → 32 test functions passed; log: [`deploy/test-p3.log`](./deploy/test-p3.log)) |
 | **On-chain verification** | `npm run verify` → **36/36 checks passed** (21 P1, 8 P2, underwriting recompute, tests, 5 app pages); raw output on [`/proof`](https://restock-stellar-orbit.vercel.app/proof) and in [`deploy/verify.txt`](./deploy/verify.txt) |
-| **Proof / records** | [`DEPLOYMENTS.md`](./DEPLOYMENTS.md) · [`deployments/testnet.json`](./deployments/testnet.json) · [`deployments/app.json`](./deployments/app.json) · [`deploy/underwrite.txt`](./deploy/underwrite.txt) · [`deploy/underwrite-refused.txt`](./deploy/underwrite-refused.txt) |
+| **Proof / records** | [`JUDGE.md`](./JUDGE.md) · [`llms.txt`](./llms.txt) · [`DEPLOYMENTS.md`](./DEPLOYMENTS.md) · [`deployments/testnet.json`](./deployments/testnet.json) · [`deployments/app.json`](./deployments/app.json) · [`deploy/underwrite.txt`](./deploy/underwrite.txt) · [`deploy/underwrite-refused.txt`](./deploy/underwrite-refused.txt) |
 
-**P3 remaining:** property/fuzz tests, CI workflow, `JUDGE.md`, optional interactive repay/withdraw (the console is read-only today), making the repo public, DoraHacks BUIDL submission.
+**P3 status:** property/fuzz invariants added (`contracts/restock-pool/tests/invariants.rs`, `proptest 1.12`, 24 cases per property), CI workflow added (validated YAML; all jobs pass locally), `JUDGE.md` + `llms.txt` added, tracked-file secret scan clean (`.keys/` gitignored; only `.env.example` tracked — [`deploy/secret-scan.txt`](./deploy/secret-scan.txt)). **Still open (parent handles):** make repo public, DoraHacks BUIDL submission, optional interactive repay/withdraw UI (console is read-only today).
 
 ## What it does
 
@@ -96,7 +98,7 @@ All links go to `stellar.expert/explorer/testnet/tx/…`. Complete records with 
 
 | # | Step | Contract fn | Tx hash | Ledger | Result |
 |---|---|---|---|---|---|
-| 0 | 27 seeded sales from 9 customer accounts | classic `payment` | e.g. `4d2562a7…` … (27 hashes in `deployments/testnet.json` `p2.sales`) | 6310852–6310878 | 460.00 USDC to merchant; 9 unique payers |
+| 0 | 27 seeded sales from 9 customer accounts | classic `payment` | e.g. `cc463ede…` … (27 hashes in `deployments/testnet.json` `p2.sales`) | 6310853–6310879 | 460.00 USDC to merchant; 9 unique payers |
 | 1 | LP deposits 100 USDC | `deposit` | [`e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34`](https://stellar.expert/explorer/testnet/tx/e5df455fbbecdee0be21cec61bd380627cede892c029b8ae9d343a70e548fd34) | 6310880 | 100 shares minted; TVL 100 USDC |
 | 2 | Admin sets offer from underwriting (limit 69, factor 10535 bps, split 1025 bps, score 95) | `set_offer` | [`91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997`](https://stellar.expert/explorer/testnet/tx/91d824182a70e98e47cf8f8c2feccabb208bf8b8f1a587e2366e72a697fa3997) | 6310883 | offer stored, matches CLI output |
 | 3 | Merchant accepts 50 USDC advance | `accept_advance` | [`38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c`](https://stellar.expert/explorer/testnet/tx/38aae061c889980ddc3a5e13c0f7568984cec10c147e63357a32ef9d54d6ab2c) | 6310885 | advance #2, principal 50, owed 52.675; pool cash 50, receivable 52.675 |
@@ -149,6 +151,7 @@ The console is a **read-only** demo: it holds no keys and sends no transactions.
 
 ```
 contracts/restock-pool/      # Soroban contract (src/lib.rs) + 29 unit tests (src/test.rs)
+  tests/invariants.rs        # 3 proptest properties (24 cases each) over random action sequences
 scripts/
   underwriting.mjs           # pure score/offer/refusal engine + Horizon reader + text renderer
   underwrite.mjs             # CLI: npm run underwrite [-- --merchant G...]
@@ -164,8 +167,11 @@ app/                         # Next.js 16 App Router console (plain CSS, dark th
   page.js, merchant/, lender/, judge/, proof/
 deployments/testnet.json     # contract, accounts, funding, P1 flow, P2 sales/flow/underwriting/final_state
 deployments/app.json         # Vercel project + production URL
-deploy/                      # logs, verify.txt, underwrite*.txt/json, verify-summary.json
+deploy/                      # logs, verify.txt, underwrite*.txt/json, verify-summary.json, test-p3.log
+.github/workflows/ci.yml     # CI: Rust tests (CARGO_BUILD_JOBS=1), Node tests, Next.js build
 DEPLOYMENTS.md               # P1 + P2 deployment record
+JUDGE.md                     # judge guide: everything-is-real proof table, tx hashes, limits
+llms.txt                     # short machine-readable summary with links
 SELECTION.md                 # decision doc: market, competitor scan, 3-phase plan
 ```
 
@@ -175,6 +181,11 @@ Prerequisites: Node 22+, npm, Rust 1.84+ with `wasm32v1-none` target, and (optio
 
 ```bash
 npm install
+
+# 0. tests (same commands as CI)
+CARGO_BUILD_JOBS=1 cargo test --workspace   # 29 unit + 3 proptests (24 cases each) → 32 passed
+node --test scripts/underwriting.test.mjs   # 11 passed
+npm run build                               # Next.js production build (includes snapshot prebuild)
 
 # 1. local app (reads live testnet state from Soroban RPC)
 npm run dev                  # http://localhost:3000  → /judge for the 60-second path
@@ -203,13 +214,15 @@ npm run verify
 
 **Redeploy the app to Vercel:** `npx vercel@latest deploy . --prod --yes --project restock-stellar-orbit --token $VERCEL_TOKEN` (if Vercel blocks a git commit-author check, deploy from a copy without `.git`; the production alias stays `https://restock-stellar-orbit.vercel.app`).
 
-## Honest limits (P2)
+## Honest limits (P3)
 
 - **Testnet only**, Circle testnet USDC; demo signer keys live in the gitignored `.keys/` directory (`.keys/testnet.json`, `.keys/demo-accounts.json`) and are never committed or shipped to the browser. The web console is read-only and holds no keys.
 - **Underwriting is a transparent heuristic**, not a credit bureau: it uses only public Horizon USDC classic payments and does not measure refunds, chargebacks or off-chain sales. Seeded history is compressed into one day, so v1 does not score day-to-day consistency.
 - **Revenue diversion is possible** if a merchant routes sales around the Restock checkout; advances are capped at 30% of trailing sales and short-dated, but production needs a collection account/revenue covenant. This is the #1 limitation.
 - **No fiat, no KYC, no legal agreement**; hackathon prototype, not a licensed lending product. No oracle or multi-asset normalization in v1.
-- **P2 leaves the demo advance open** (owed 50.625 USDC) so the app shows live state. Full repayment to zero and LP withdraw were proven in P1, and are covered by the Rust tests; an interactive repay/withdraw UI is P3 optional.
+- **Utilization cap nuance:** `max_utilization_bps` gates new advances. LP withdrawals are limited by available cash and can raise the receivable/assets ratio above the cap; no new advance is accepted until utilization is back within the cap.
+- **P2 leaves the demo advance open** (owed 50.625 USDC) so the app shows live state. Full repayment to zero and LP withdraw were proven in P1, and are covered by the Rust tests. The console is read-only: write actions run through the scripts, and interactive repay/withdraw buttons were not built.
+- **CI** is configured in `.github/workflows/ci.yml`; its three commands pass locally. GitHub Actions run history starts once the repository is public.
 
 ## Hackathon
 

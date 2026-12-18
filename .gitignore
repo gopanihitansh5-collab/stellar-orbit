@@ -28,3 +28,5 @@ proof/tmp/
 
 # soroban-sdk test snapshots
 **/test_snapshots/
+# proptest failure artifacts (only written on failure)
+**/proptest-regressions/

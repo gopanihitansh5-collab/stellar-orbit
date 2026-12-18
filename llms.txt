@@ -1,0 +1,45 @@
+# Restock
+
+> Merchant USDC cash advance on Stellar: underwrite a merchant from public Horizon sales history, advance USDC from an LP pool, and repay the lender automatically at checkout from every sale.
+
+## Live demo
+
+- App: https://restock-stellar-orbit.vercel.app
+- Judge console: https://restock-stellar-orbit.vercel.app/judge
+- Merchant console: https://restock-stellar-orbit.vercel.app/merchant
+- Lender console: https://restock-stellar-orbit.vercel.app/lender
+- Raw verify/underwriting output: https://restock-stellar-orbit.vercel.app/proof
+
+## On-chain (Stellar testnet)
+
+- RestockPool contract: CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+- RestockPool explorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+- Wasm SHA-256: 90b4ca3689ec295220d940ba912d0403ecf278e45564ae8ce847577f7d4bbc00
+- Circle testnet USDC SAC: CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA (asset USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, 7 decimals)
+- SDK: soroban-sdk =30.0.0, Rust 1.100.1, target wasm32v1-none; Node 22; Next.js 16.5.3
+
+## Proof
+
+- Judge guide: https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/JUDGE.md
+- Deployment record: https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/DEPLOYMENTS.md
+- Machine-readable tx hashes and balances: https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/deployments/testnet.json
+- Verify output (36/36 checks): https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/deploy/verify.txt
+- Underwriting output: https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/deploy/underwrite.txt
+- Refusal output: https://github.com/gopanihitansh5-collab/stellar-orbit/blob/main/deploy/underwrite-refused.txt
+
+## Tests
+
+- Rust: CARGO_BUILD_JOBS=1 cargo test --workspace -> 32 passed (29 unit + 3 proptests, 24 cases each); log: deploy/test-p3.log
+- Node: node --test scripts/underwriting.test.mjs -> 11 passed
+- End-to-end: npm run verify -> 36/36 checks (15 P1 txs, 27 seeded sales, P2 flow, Horizon underwriting recompute, live pool invariants, app smoke)
+- CI: .github/workflows/ci.yml (Rust tests, Node tests, Next.js build; no secrets)
+
+## What is real vs limited
+
+- Real: testnet contract, real Circle testnet USDC flows, 27 real Horizon sales payments, on-chain offer/advance/split/repay/withdraw transactions, live read-only app.
+- Limits: testnet only; underwriting is a transparent heuristic on Horizon USDC payments; revenue diversion is possible without checkout integration; no fiat/KYC/legal agreement; app console is read-only; demo advance intentionally left open (owed 50.625 USDC), full repay/withdraw proven in P1 and tests.
+
+## Source
+
+- Repo: https://github.com/gopanihitansh5-collab/stellar-orbit
+- License: MIT
