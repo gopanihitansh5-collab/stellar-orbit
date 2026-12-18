@@ -4,6 +4,7 @@
 !.env.example
 *.pem
 *.key
+.keys/
 
 # Rust
 target/
@@ -23,3 +24,6 @@ dist/
 # temporary proof/deploy output (filled by scripts; commit only curated proof files)
 deployments/local.json
 proof/tmp/
+
+# soroban-sdk test snapshots
+**/test_snapshots/

@@ -1,0 +1,16 @@
+{
+  "name": "stellar-orbit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Restock — merchant working-capital advances on Stellar (testnet prototype)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "demo:p1": "node scripts/demo-p1.mjs",
+    "verify:p1": "node scripts/verify-p1.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}

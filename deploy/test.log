@@ -1,0 +1,44 @@
+   Compiling restock-pool v0.1.0 (/home/ubuntu/hermes-work/stellar-orbit/contracts/restock-pool)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 41.50s
+     Running unittests src/lib.rs (target/debug/build/restock-pool/bdd971ad964a225a/out/restock_pool-bdd971ad964a225a)
+
+running 29 tests
+test test::test_accept_advance_cannot_accept_twice ... ok
+test test::test_accept_advance_disburses_and_records_owed ... ok
+test test::test_accept_advance_insufficient_liquidity ... ok
+test test::test_accept_advance_expired_offer ... ok
+test test::test_accept_advance_over_limit ... ok
+test test::test_accept_advance_without_offer ... ok
+test test::test_constructor_state ... ok
+test test::test_deposit_emits_event ... ok
+test test::test_deposit_invalid_amount ... ok
+test test::test_deposit_requires_auth - should panic ... ok
+test test::test_first_deposit_mints_one_to_one ... ok
+test test::test_full_lifecycle_lp_earns_fee ... ok
+test test::test_invariant_cash_plus_receivable_across_lifecycle ... ok
+test test::test_new_advance_after_repay_requires_new_offer ... ok
+test test::test_pay_rejects_zero_amount ... ok
+test test::test_pay_split_capped_by_owed_then_stops ... ok
+test test::test_pay_splits_sale_atomically ... ok
+test test::test_pay_without_advance_passes_through ... ok
+test test::test_repay_partial_full_and_guards ... ok
+test test::test_second_lp_deposits_at_nav_with_accrued_fee ... ok
+test test::test_set_offer_and_view ... ok
+test test::test_set_max_utilization_admin_and_guard ... ok
+test test::test_set_offer_requires_admin ... ok
+test test::test_set_offer_validation ... ok
+test test::test_share_math_rounds_down ... ok
+test test::test_utilization_cap_enforced ... ok
+test test::test_withdraw_invalid_shares ... ok
+test test::test_utilization_cap_respects_lowered_setting ... ok
+test test::test_withdraw_limited_by_liquidity ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.95s
+
+   Doc-tests restock_pool
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

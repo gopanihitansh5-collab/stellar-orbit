@@ -1,0 +1,39 @@
+Restock P1 deploy — 2026-12-18T05:54:25.520Z
+RPC https://soroban-testnet.stellar.org
+key admin: GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS
+key lp: GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB
+key merchant: GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK
+key customer: GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J
+
+[1/6] Friendbot funding
+  admin: already funded
+  lp: already funded
+  merchant: already funded
+  customer: already funded
+
+[2/6] Circle testnet USDC SAC
+  USDC SAC CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA live (decimals=7)
+
+[3/6] USDC trustlines + acquire USDC for LP (100) and customer (15) via testnet DEX
+  admin: USDC trustline present
+  lp: USDC trustline present
+  merchant: USDC trustline present
+  customer: USDC trustline present
+  lp: 100.0000000 USDC (target 100)
+  customer: 15.0000000 USDC (target 15)
+
+[4/6] Upload RestockPool wasm
+  wasm /home/ubuntu/hermes-work/stellar-orbit/target/wasm32v1-none/release/restock_pool.wasm (38804 bytes)
+  sha256 90b4ca3689ec295220d940ba912d0403ecf278e45564ae8ce847577f7d4bbc00
+  upload tx 8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101 (ledger 6309924)
+  https://stellar.expert/explorer/testnet/tx/8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101
+
+[5/6] Deploy RestockPool with constructor(admin, usdc)
+  contract id CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+  deploy tx 6cae34ee00473e81f5c5298fbed31f6b38a3d22f1dd3195bb408102a41e6826d (ledger 6309925)
+  https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+
+[6/6] Verify constructor state via simulation
+  admin() = GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS
+  usdc()  = CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA
+  pool_state() = {"available_liquidity":"0","max_utilization_bps":8000,"total_assets":"0","total_receivable":"0","total_shares":"0","utilization_bps":0}

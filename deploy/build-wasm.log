@@ -1,0 +1,7 @@
+   Compiling soroban-sdk v30.0.0
+   Compiling soroban-env-guest v30.0.1
+   Compiling visibility v0.1.1
+   Compiling soroban-spec v30.0.0
+   Compiling restock-pool v0.1.0 (/home/ubuntu/hermes-work/stellar-orbit/contracts/restock-pool)
+    Finished `release` profile [optimized] target(s) in 13.83s
+EXIT=0

@@ -6,46 +6,85 @@
 
 Built for **Stellar Hacks: Full Orbit** (DoraHacks, Stellar Development Foundation) · Deadline 2026-12-29 20:00 UTC.
 
-## Status: selection locked, pre-build
+## Status: Phase 1 complete — RestockPool live on Stellar testnet
 
-This repository currently contains the project decision document only. No contracts have been written or deployed yet. Contract IDs and transaction hashes will be added in Phase 1 (P1) and recorded in `deployments/testnet.json` and the README proof table.
+The `RestockPool` Soroban contract is implemented, tested (29 unit tests) and deployed to Stellar testnet, and the full credit loop has been executed on-chain with **Circle testnet USDC**:
 
-- **Decision doc:** [`SELECTION.md`](./SELECTION.md) — problem, users, competitor scan of the 320-build field, rubric scores, 3-phase build plan, risks/fallbacks, runbook.
-- **P1 (next):** `RestockPool` Soroban contract on testnet + Circle testnet USDC loop + tx hashes.
-- **P2:** underwriting CLI from Horizon, seeded demo, Next.js judge console + merchant/lender/storefront pages, Vercel deploy.
-- **P3:** tests, CI, README proof table, `JUDGE.md`, demo script, public repo + DoraHacks submission.
+| Item | Value |
+|---|---|
+| **Contract ID** | `CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH` |
+| **Wasm SHA-256** | `90b4ca3689ec295220d940ba912d0403ecf278e45564ae8ce847577f7d4bbc00` |
+| **Asset** | Circle testnet USDC SAC `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` (`USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5`, 7 decimals) |
+| **Demo loop** | LP deposit 100 USDC → offer (limit 60, factor 1.10×, split 10%) → advance 50 USDC (owed 55) → 10 USDC sale split (1 to pool, 9 to merchant) → repay 54 USDC → LP withdraws 105 USDC |
+| **Proof / tx hashes** | [`DEPLOYMENTS.md`](./DEPLOYMENTS.md) · [`deployments/testnet.json`](./deployments/testnet.json) · [`deploy/verify.txt`](./deploy/verify.txt) |
+| **Verification** | `node scripts/verify-p1.mjs` → 20/20 checks passed (all 15 txs successful, state consistent) |
 
-## What it will do
+**Roadmap:** **P2 (next):** underwriting CLI from Horizon, seeded demo, Next.js judge console + merchant/lender/storefront pages, Vercel deploy. **P3:** property/fuzz tests, CI, README proof table, `JUDGE.md`, public repo + DoraHacks submission.
 
-1. **Underwrite** a merchant from their last 30/90 days of public USDC sales on Horizon — volume, payment count, unique payers, payer concentration — and print a score with reasons (or refuse).
-2. **Advance** USDC from a lender pool to the merchant, recording `owed = principal × factor`.
-3. **Repay at the till:** each checkout sale splits atomically — `min(owed, sale × split_bps)` to the pool, the rest to the merchant — until `owed = 0`, then the split stops.
-4. **Prove it:** every step is a Stellar testnet transaction; `pnpm verify` re-checks the proof table, and `pnpm underwrite` recomputes the offer from chain data.
+## What it does
 
-**Planned Stellar surfaces:** Soroban Rust contract (`soroban-sdk 30.0.0`, Stellar CLI 30.0.1), Circle testnet USDC SAC `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`, Horizon testnet for underwriting, Next.js + TypeScript `@stellar/stellar-sdk`.
+1. **Underwrite** (P2) a merchant from their last 30/90 days of public USDC sales on Horizon — volume, payment count, unique payers, payer concentration — and print a score with reasons (or refuse).
+2. **Offer & advance:** the admin/underwriter sets an on-chain offer (`limit`, `factor_bps`, `split_bps`, `expires_ledger`, `score`). The merchant accepts and receives USDC from the LP pool; the contract records `owed = principal × factor_bps / 10_000`.
+3. **Repay at the till:** each checkout sale calls `pay(customer, merchant, amount)` once. The contract pulls USDC from the customer and splits it atomically: `repaid = min(owed, amount × split_bps / 10_000)` to the pool, the rest to the merchant. When `owed = 0` the split stops and sales pass 100% to the merchant.
+4. **Lenders:** LPs `deposit` USDC for shares minted at NAV (`total_assets / total_shares`) and `withdraw` shares for their NAV value, limited by available liquidity. Advances are capped at `max_utilization_bps` (default 8,000 = 80%).
+5. **Prove it:** every step is a testnet transaction with a hash; `node scripts/verify-p1.mjs` re-checks them against testnet.
 
-## Planned layout
+## Contract API (`contracts/restock-pool`)
+
+- `__constructor(admin, usdc)`
+- `deposit(lp, amount) -> shares`
+- `withdraw(lp, shares) -> amount`
+- `set_max_utilization(admin, bps)` (admin)
+- `set_offer(admin, merchant, limit, factor_bps, split_bps, expires_ledger, score) -> Offer` (admin; one-time, consumed on accept)
+- `accept_advance(merchant, amount) -> advance_id`
+- `pay(customer, merchant, amount) -> PayResult { repaid, merchant_amount, owed_after }`
+- `repay(merchant, amount) -> owed_after`
+- Views: `pool_state()`, `offer(merchant)`, `advance_state(merchant)`, `has_active_advance(merchant)`, `shares_of(lp)`, `total_shares()`, `total_receivable()`, `admin()`, `usdc()`, `max_utilization_bps()`
+- Events: `deposit`, `withdraw`, `offer_set`, `advance_accepted`, `sale_paid`, `repaid`, `max_utilization_set`
+- Errors: `Unauthorized`, `InvalidAmount`, `InvalidFactor`, `SplitTooHigh`, `NoOffer`, `OfferExpired`, `OverLimit`, `AdvanceActive`, `NoActiveAdvance`, `InsufficientLiquidity`, `InvalidUtilization`, `InvalidExpiry`
+
+**Accounting invariants:** `total_assets = usdc_balance_in_contract + total_receivable`; `total_receivable` is the sum of `owed`; shares mint/burn at NAV with floor rounding; at most one active advance per merchant; advances check both cash and `max_utilization_bps`; `repay ≤ owed` and `repay ≤ sale`; `owed = 0` permanently stops the split. Fees accrue to `total_assets` at origination (`owed − principal`), so LP share value reflects the receivable.
+
+## Layout
 
 ```
-contracts/restock-pool/   # Soroban contract + tests
-scripts/                  # deploy, seed-demo, underwrite, verify, demo
-web/                      # Next.js judge console, merchant, storefront, lender, proof
-deployments/              # testnet.json (contract ID, tx hashes) — filled in P1
-proof/                    # verify + underwriting output
-SELECTION.md              # decision doc (this repo's starting point)
+contracts/restock-pool/   # Soroban contract (src/lib.rs) + unit tests (src/test.rs)
+scripts/                  # Node 22 scripts: lib, deploy-testnet, demo-p1, verify-p1
+deployments/testnet.json  # contract ID, wasm hash, accounts, funding + flow tx hashes
+deploy/                   # build, test, deploy, demo and verify logs
+DEPLOYMENTS.md            # P1 deployment record + tx table + tooling notes
+SELECTION.md              # decision doc: market, competitor scan, 3-phase plan
 ```
 
 ## How to run
 
-Not runnable yet — this is the pre-build skeleton. The target runbook is in [`SELECTION.md` §8](./SELECTION.md#8-how-to-run-intended-runbook-for-the-finished-repo); it lands with P1.
+Prerequisites: Rust 1.84+ with `wasm32v1-none` target, Node 22+, and (optionally) Stellar CLI 30.x on a host with glibc ≥ 2.34.
 
-## Honest limits (planned)
+```bash
+# 1. build + test the contract
+rustup target add wasm32v1-none
+CARGO_BUILD_JOBS=1 cargo test --workspace
+STELLAR_CLI_VERSION=30.1.0 CARGO_BUILD_JOBS=1 cargo build --target wasm32v1-none --release -p restock-pool
+# with Stellar CLI 30.x installed, `stellar contract build` is equivalent
 
-Testnet only; demo keys server-side for one-click judging; underwriting is a transparent heuristic over public Horizon USDC history, not a credit bureau; revenue diversion off the checkout is possible and is documented as the top limitation; no fiat, KYC or legal agreement. Full list in SELECTION.md §9.
+# 2. deploy to testnet (generates keys in .keys/testnet.json, gitignored; writes deployments/testnet.json)
+npm install
+REDEPLOY=1 node scripts/deploy-testnet.mjs
+
+# 3. run the full demo loop and verify every hash against testnet
+node scripts/demo-p1.mjs
+node scripts/verify-p1.mjs
+```
+
+Why Node instead of `stellar contract deploy`? The prebuilt Stellar CLI v30.1.0 binary requires glibc ≥ 2.34 and this build host is Ubuntu 20.04 (glibc 2.31). The scripts call the same Soroban host functions through `@stellar/stellar-sdk 17.4.0` (upload wasm, create contract with constructor args, invoke). Details in [`DEPLOYMENTS.md`](./DEPLOYMENTS.md#tooling-note-honest).
+
+## Honest limits (P1)
+
+Testnet only; Circle testnet USDC; no fiat, KYC or legal agreement; this is a hackathon prototype, not a licensed lending product. Underwriting is a transparent heuristic over public Horizon USDC history (P2), not a credit bureau. Revenue diversion off the Restock checkout is possible and is the top production limitation — advances are capped relative to trailing sales and short-dated to limit exposure. The demo signer keys live only in the gitignored `.keys/testnet.json`; they are testnet-only and must never be used on mainnet. Full list in [`SELECTION.md` §9](./SELECTION.md#9-honest-limits-write-these-into-the-readme-before-judges-find-them).
 
 ## Hackathon
 
 - Hackathon: <https://dorahacks.io/hackathon/stellar-hacks-full-orbit>
 - Judging: Working product 30 · Innovation 25 · Market fit 25 · Code quality 20
 
-License: MIT (to be added with P1).
+License: MIT

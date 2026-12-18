@@ -1,0 +1,371 @@
+{
+  "project": "Restock",
+  "phase": "P1",
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "horizon_url": "https://horizon-testnet.stellar.org",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "deployed_at": "2026-12-18T05:54:42.098Z",
+  "deployer_tool": "scripts/deploy-testnet.mjs (Node + @stellar/stellar-sdk 17.4.0; stellar CLI prebuilt binary requires glibc >= 2.34, host has 2.31)",
+  "contract": {
+    "name": "RestockPool",
+    "contract_id": "CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+    "wasm_hash": "90b4ca3689ec295220d940ba912d0403ecf278e45564ae8ce847577f7d4bbc00",
+    "wasm_size_bytes": 38804,
+    "upload_tx": "8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101",
+    "upload_ledger": 6309924,
+    "deploy_tx": "6cae34ee00473e81f5c5298fbed31f6b38a3d22f1dd3195bb408102a41e6826d",
+    "deploy_ledger": 6309925,
+    "salt": "95aa4e53c8b156173ec7800c1a6ba6895ada12d66f5205e92d98f45a5a5aa320",
+    "deployer": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+    "explorer": "https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH",
+    "constructor_args": {
+      "admin": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+      "usdc_sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+    }
+  },
+  "token": {
+    "symbol": "USDC",
+    "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "decimals": 7,
+    "source": "Circle testnet USDC acquired via Stellar testnet DEX path payment (XLM -> USDC)",
+    "sac_deployed_by_us": false,
+    "sac_deploy_tx": null
+  },
+  "accounts": {
+    "admin": {
+      "public_key": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+      "role": "admin / underwriter / contract deployer",
+      "initial_xlm": "10000 (friendbot)"
+    },
+    "lp": {
+      "public_key": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+      "role": "liquidity provider",
+      "initial_xlm": "10000 (friendbot)"
+    },
+    "merchant": {
+      "public_key": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+      "role": "borrowing merchant",
+      "initial_xlm": "10000 (friendbot)"
+    },
+    "customer": {
+      "public_key": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+      "role": "checkout customer",
+      "initial_xlm": "10000 (friendbot)"
+    }
+  },
+  "funding": [
+    {
+      "role": "admin",
+      "action": "change_trust",
+      "tx": "c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f",
+      "ledger": 6309637,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f"
+    },
+    {
+      "role": "lp",
+      "action": "change_trust",
+      "tx": "11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0",
+      "ledger": 6309638,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0"
+    },
+    {
+      "role": "merchant",
+      "action": "change_trust",
+      "tx": "65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3",
+      "ledger": 6309639,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3"
+    },
+    {
+      "role": "customer",
+      "action": "change_trust",
+      "tx": "0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55",
+      "ledger": 6309640,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55"
+    },
+    {
+      "role": "lp",
+      "action": "path_payment_xlm_to_usdc",
+      "send_max_xlm": "1500.0000000",
+      "dest_amount_usdc": "100.0000000",
+      "tx": "d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5",
+      "ledger": 6309641,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5"
+    },
+    {
+      "role": "customer",
+      "action": "path_payment_xlm_to_usdc",
+      "send_max_xlm": "225.0000000",
+      "dest_amount_usdc": "15.0000000",
+      "tx": "7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7",
+      "ledger": 6309642,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7"
+    }
+  ],
+  "flow": [
+    {
+      "step": 1,
+      "name": "lp_deposit",
+      "label": "LP deposits 100 USDC",
+      "contract_fn": "deposit",
+      "caller": "lp",
+      "inputs": {
+        "lp": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+        "amount_usdc": "100"
+      },
+      "tx": "a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864",
+      "ledger": 6309935,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864",
+      "result": {
+        "shares": "1000000000"
+      },
+      "pool_state": {
+        "total_assets": "1000000000",
+        "total_shares": "1000000000",
+        "available_liquidity": "1000000000",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "shares_of_lp": "1000000000",
+      "balances": {
+        "lp_usdc": "0",
+        "merchant_usdc": "0",
+        "customer_usdc": "150000000",
+        "pool_usdc": "1000000000"
+      }
+    },
+    {
+      "step": 2,
+      "name": "set_offer",
+      "label": "Admin sets merchant offer",
+      "contract_fn": "set_offer",
+      "caller": "admin",
+      "inputs": {
+        "admin": "GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS",
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "limit_usdc": "60",
+        "factor_bps": 11000,
+        "split_bps": 1000,
+        "expires_ledger": 6314935,
+        "score": 82
+      },
+      "tx": "cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449",
+      "ledger": 6309937,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449",
+      "result": {
+        "offer": {
+          "limit": "600000000",
+          "factor_bps": 11000,
+          "split_bps": 1000,
+          "expires_ledger": 6314935,
+          "score": 82
+        }
+      },
+      "pool_state": {
+        "total_assets": "1000000000",
+        "total_shares": "1000000000",
+        "available_liquidity": "1000000000",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "0",
+        "merchant_usdc": "0",
+        "customer_usdc": "150000000",
+        "pool_usdc": "1000000000"
+      }
+    },
+    {
+      "step": 3,
+      "name": "accept_advance",
+      "label": "Merchant accepts 50 USDC advance",
+      "contract_fn": "accept_advance",
+      "caller": "merchant",
+      "inputs": {
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "amount_usdc": "50"
+      },
+      "tx": "67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6",
+      "ledger": 6309939,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6",
+      "result": {
+        "advance_id": "1",
+        "advance": {
+          "id": "1",
+          "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+          "principal": "500000000",
+          "owed": "550000000",
+          "factor_bps": 11000,
+          "split_bps": 1000,
+          "started_ledger": 6309939
+        }
+      },
+      "pool_state": {
+        "total_assets": "1050000000",
+        "total_shares": "1000000000",
+        "available_liquidity": "500000000",
+        "total_receivable": "550000000",
+        "utilization_bps": 5238,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "0",
+        "merchant_usdc": "500000000",
+        "customer_usdc": "150000000",
+        "pool_usdc": "500000000"
+      }
+    },
+    {
+      "step": 4,
+      "name": "sale_split",
+      "label": "Customer pays 10 USDC; atomic split 1 pool / 9 merchant",
+      "contract_fn": "pay",
+      "caller": "customer",
+      "inputs": {
+        "customer": "GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J",
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "amount_usdc": "10"
+      },
+      "tx": "fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2",
+      "ledger": 6309941,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2",
+      "result": {
+        "repaid": "10000000",
+        "merchant_amount": "90000000",
+        "owed_after": "540000000"
+      },
+      "advance_state": {
+        "id": "1",
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "principal": "500000000",
+        "owed": "540000000",
+        "factor_bps": 11000,
+        "split_bps": 1000,
+        "started_ledger": 6309939
+      },
+      "pool_state": {
+        "total_assets": "1050000000",
+        "total_shares": "1000000000",
+        "available_liquidity": "510000000",
+        "total_receivable": "540000000",
+        "utilization_bps": 5142,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "0",
+        "merchant_usdc": "590000000",
+        "customer_usdc": "50000000",
+        "pool_usdc": "510000000"
+      }
+    },
+    {
+      "step": 5,
+      "name": "repay",
+      "label": "Merchant repays remaining 54 USDC",
+      "contract_fn": "repay",
+      "caller": "merchant",
+      "inputs": {
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "amount_usdc": "54"
+      },
+      "tx": "774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838",
+      "ledger": 6309943,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838",
+      "result": {
+        "owed_after": "0"
+      },
+      "advance_state": {
+        "id": "1",
+        "merchant": "GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK",
+        "principal": "500000000",
+        "owed": "0",
+        "factor_bps": 11000,
+        "split_bps": 1000,
+        "started_ledger": 6309939
+      },
+      "pool_state": {
+        "total_assets": "1050000000",
+        "total_shares": "1000000000",
+        "available_liquidity": "1050000000",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "balances": {
+        "lp_usdc": "0",
+        "merchant_usdc": "50000000",
+        "customer_usdc": "50000000",
+        "pool_usdc": "1050000000"
+      }
+    },
+    {
+      "step": 6,
+      "name": "lp_withdraw",
+      "label": "LP withdraws 100 shares for 105 USDC",
+      "contract_fn": "withdraw",
+      "caller": "lp",
+      "inputs": {
+        "lp": "GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB",
+        "shares": "1000000000"
+      },
+      "tx": "036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710",
+      "ledger": 6309945,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710",
+      "result": {
+        "amount_usdc": "1050000000"
+      },
+      "pool_state": {
+        "total_assets": "0",
+        "total_shares": "0",
+        "available_liquidity": "0",
+        "total_receivable": "0",
+        "utilization_bps": 0,
+        "max_utilization_bps": 8000
+      },
+      "shares_of_lp": "0",
+      "balances": {
+        "lp_usdc": "1050000000",
+        "merchant_usdc": "50000000",
+        "customer_usdc": "50000000",
+        "pool_usdc": "0"
+      }
+    }
+  ],
+  "initial_state": {
+    "pool_state": {
+      "total_assets": "0",
+      "total_shares": "0",
+      "available_liquidity": "0",
+      "total_receivable": "0",
+      "utilization_bps": 0,
+      "max_utilization_bps": 8000
+    },
+    "balances": {
+      "lp_usdc": "1000000000",
+      "merchant_usdc": "0",
+      "customer_usdc": "150000000",
+      "pool_usdc": "0"
+    }
+  },
+  "final_state": {
+    "pool_state": {
+      "total_assets": "0",
+      "total_shares": "0",
+      "available_liquidity": "0",
+      "total_receivable": "0",
+      "utilization_bps": 0,
+      "max_utilization_bps": 8000
+    },
+    "balances": {
+      "lp_usdc": "1050000000",
+      "merchant_usdc": "50000000",
+      "customer_usdc": "50000000",
+      "pool_usdc": "0"
+    }
+  },
+  "demo_completed_at": "2026-12-18T05:56:24.113Z"
+}

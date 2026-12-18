@@ -1,0 +1,22 @@
+Restock P1 demo — 2026-12-18T05:55:23.694Z
+contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+
+initial pool_state: total_assets=0.0000000 shares=0 liquidity=0.0000000 receivable=0.0000000
+initial balances: {"lp_usdc":"1000000000","merchant_usdc":"0","customer_usdc":"150000000","pool_usdc":"0"}
+
+[1/6] LP deposits 100 USDC
+  tx a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864 (ledger 6309935)
+  shares minted: 100.0000000; pool total_assets 100.0000000
+[2/6] Admin sets offer: limit 60 USDC, factor 11,000 bps (1.10x), split 1,000 bps (10%), score 82
+  tx cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449 (ledger 6309937); expires_ledger 6314935
+[3/6] Merchant accepts 50 USDC advance (owed = 50 * 1.10 = 55 USDC)
+  tx 67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6 (ledger 6309939); advance id 1, merchant USDC 50.0000000
+[4/6] Customer buys 10 USDC: 1 USDC to pool, 9 USDC to merchant
+  tx fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2 (ledger 6309941); repaid 1.0000000, merchant 9.0000000, owed 54.0000000
+[5/6] Merchant repays remaining 54 USDC
+  tx 774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838 (ledger 6309943); owed_after 0, pool cash 105.0000000
+[6/6] LP withdraws 100 shares (expect 105 USDC: 100 principal + 5 fee)
+  tx 036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710 (ledger 6309945); withdrew 105.0000000; LP USDC 105.0000000
+
+Demo complete. LP 100 -> 105 USDC (+5 fee), merchant +5 USDC net, customer -10 USDC, pool empty.
+Final balances: {"lp_usdc":"1050000000","merchant_usdc":"50000000","customer_usdc":"50000000","pool_usdc":"0"}

@@ -1,0 +1,36 @@
+Restock P1 deploy — 2026-12-18T05:30:33.299Z
+RPC https://soroban-testnet.stellar.org
+key admin: GBQ2WQVEN4FD32IDU4SPGJTUQO7VYDTAFWVHDYPXJOR3PJPBCXFL6PBS
+key lp: GDRGBE2IS2W27WVJFR5QPTVRIHYJWRKFTHGTRO26ML4LWCBVS2QNR2BB
+key merchant: GAGZMASJRHO52J4QMOTMC57THQTVB6HMNFDFQE5FU7COFJMTZB7XEFSK
+key customer: GAN5Q4JLSLMK624JQOMWDHKFWB3L7XTFKWHXBU4NLCKUGT7NS6E2NI3J
+
+[1/6] Friendbot funding
+  admin: already funded
+  lp: already funded
+  merchant: already funded
+  customer: already funded
+
+[2/6] Circle testnet USDC SAC
+  USDC SAC CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA live (decimals=7)
+
+[3/6] USDC trustlines + acquire USDC for LP (100) and customer (15) via testnet DEX
+  admin: creating USDC trustline
+  admin: change_trust tx c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f
+  lp: creating USDC trustline
+  lp: change_trust tx 11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0
+  merchant: creating USDC trustline
+  merchant: change_trust tx 65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3
+  customer: creating USDC trustline
+  customer: change_trust tx 0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55
+  lp: 0.0000000 USDC (target 100)
+  lp: path payment XLM -> USDC, dest 100.0000000, sendMax 1500.0000000 XLM
+  lp: path payment tx d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5
+  lp: acquired 100.0000000 USDC
+  customer: 0.0000000 USDC (target 15)
+  customer: path payment XLM -> USDC, dest 15.0000000, sendMax 225.0000000 XLM
+  customer: path payment tx 7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7
+  customer: acquired 15.0000000 USDC
+
+[4/6] Upload RestockPool wasm
+DEPLOY FAILED: wasm not found at /home/ubuntu/hermes-work/stellar-orbit/target/wasm32v1-none/release/restock_pool.wasm; build it first

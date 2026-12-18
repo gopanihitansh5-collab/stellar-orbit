@@ -1,0 +1,26 @@
+Restock P1 verification — contract CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
+network testnet · 2026-12-18T05:57:09.968Z
+
+[PASS] wasm sha256 == deployment wasm_hash
+[PASS] deploy.upload_wasm  8a20dba1b6bb926bbda91c33afeeda089c7b6749f4258e06ba935edd4b4d7101  ledger 6309924
+[PASS] deploy.create_contract  6cae34ee00473e81f5c5298fbed31f6b38a3d22f1dd3195bb408102a41e6826d  ledger 6309925
+[PASS] funding.admin.change_trust  c64d309f5eee2ad3c40ab1f1af1d3182bae4b5f5217fdb83337fecb74e43ee1f  ledger 6309637
+[PASS] funding.lp.change_trust  11ae1bb549d5174641a39ef5eddab8f5a1d4568b21af6dcf509ec92b2c51d2c0  ledger 6309638
+[PASS] funding.merchant.change_trust  65a76689b9c1505df23ae146dfa2b7becfd6ec0f4ccdbe97405aa899eb6367b3  ledger 6309639
+[PASS] funding.customer.change_trust  0add77015ee5831ef3b2c92650bb0bbff61b93b0af6fe393faf5ef7b6e721c55  ledger 6309640
+[PASS] funding.lp.path_payment_xlm_to_usdc  d163b6f71fc70bfa4ef54814b92c734cc20943f33a01fcb3d76e95f33c3189d5  ledger 6309641
+[PASS] funding.customer.path_payment_xlm_to_usdc  7b9c9841111d9663a1d18792ee80a273ba20c43f1051019d1196b5e16bd9e1e7  ledger 6309642
+[PASS] flow.1.lp_deposit  a718ca1e5f689c51807bb225e5443e5348577be61719d2c128b0d96dd275c864  ledger 6309935
+[PASS] flow.2.set_offer  cb30ec4270ad8b1ec94c92ff1415cff151d906ad6d1434c97e30ad4d4eb82449  ledger 6309937
+[PASS] flow.3.accept_advance  67db6c6c81297681df28989885817c5023c54df26b9401b09088a4b1934de6e6  ledger 6309939
+[PASS] flow.4.sale_split  fd99e6e772dda78e8243446cc8756f1b9fe0231ab6bcf3b5fd3025d92d1d3ae2  ledger 6309941
+[PASS] flow.5.repay  774c4b1c4d95aeccdbb534f1fbebc450f7d617601c61b4ce10806aad638d6838  ledger 6309943
+[PASS] flow.6.lp_withdraw  036e1f310a54e56b889a7a4b3ce9eea357c3bb95f0c7237315db985642de0710  ledger 6309945
+[PASS] admin() == deployer/admin account
+[PASS] usdc() == USDC SAC
+[PASS] final total_assets == 0
+[PASS] final total_shares == 0
+[PASS] final total_receivable == 0
+
+20/20 checks passed, 0 failed.
+Explorer: https://stellar.expert/explorer/testnet/contract/CBIXECMVTZID6OOQUAJI5YLD632JHJTERHBOQ7UVDMVM7DFY6DED36XH
